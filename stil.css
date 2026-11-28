@@ -6745,3 +6745,4 @@ main .sk h2 .wort-e,main h2[data-rein-zeilen] .wort-e{display:inline-block!impor
 @media (min-width:1500px){main .ruf__wort.sk h2{font-size:72px!important;max-width:none!important}}
 /* Instagram im Fuss: beide Textebenen des Menue-Hovers liegen uebereinander, Pille so breit wie der Text */
 main ~ * .fuss__sozial a.mlink,.fuss__sozial a.mlink{display:inline-grid!important;width:max-content!important;place-items:center start}
+.ndd__spalte a.mlink{display:inline-grid!important;width:max-content!important;place-items:center start}
