@@ -1718,5 +1718,19 @@
       "path": "bilder/am-kopf-3168.webp",
       "width": 3168
     }
+  ],
+  "bilder/blog-kopf.jpg": [
+    {
+      "path": "bilder/blog-kopf-800.webp",
+      "width": 800
+    },
+    {
+      "path": "bilder/blog-kopf-1600.webp",
+      "width": 1600
+    },
+    {
+      "path": "bilder/blog-kopf-2400.webp",
+      "width": 2400
+    }
   ]
 }

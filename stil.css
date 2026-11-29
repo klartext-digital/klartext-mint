@@ -6768,3 +6768,35 @@ main .umfang__karte h3,main .umfang__karte p{max-width:none}
 main .umfang__karte h3{min-height:0}
 main .umfang__karte:hover{background:var(--tinte-2);box-shadow:0 22px 54px -18px rgb(0 0 0 / .45)}
 main .umfang__karte:hover .umfang__bild{filter:saturate(1.08) brightness(1.04)}
+
+/* ══ Blog-Uebersicht nach Vorlage ignitx/blogs (29.11.2026) ══
+   Neuester Beitrag breit (Bild links, Text rechts), Rest im Zweierraster.
+   Helle Karten auf dem Seitengrund, Bild mit Innenabstand, Pillen unten. */
+main .bk-flaeche{width:calc(100% - 2 * var(--pad));max-width:var(--maxw);margin:0 auto;padding:var(--sec) 0 0}
+main .bk-raster{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:clamp(14px,1.4vw,20px)!important;
+  max-width:none!important;padding:0!important}
+main .bk{display:flex;flex-direction:column;gap:0;padding:10px;background:#FFFFFF;border-radius:var(--r-mittel);
+  color:var(--tinte);text-decoration:none;border:0;min-height:0;
+  transition:transform var(--t-flaeche) var(--kurve-rein),box-shadow var(--t-flaeche) var(--kurve-rein)}
+main .bk:hover{transform:translateY(-3px);box-shadow:0 22px 50px -26px rgb(14 13 11 / .35)}
+main .bk__bild{position:relative;overflow:hidden;border-radius:calc(var(--r-mittel) - 6px);aspect-ratio:16 / 10;background:#E9E8E4}
+main .bk__bild img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--bildpos,50% 50%);
+  transition:transform .9s var(--kurve-rein)}
+main .bk:hover .bk__bild img{transform:scale(1.04)}
+main .bk__text{display:flex;flex-direction:column;gap:10px;padding:clamp(16px,1.4vw,22px) clamp(10px,1vw,16px) clamp(8px,.8vw,12px);flex:1}
+main .bk__datum{margin:0;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:color-mix(in srgb, var(--tinte) 70%, transparent)}
+main .bk__titel{margin:0;font-family:var(--titel);font-weight:700;font-size:clamp(20px,1.6vw,26px);line-height:1.2;letter-spacing:-.02em;color:var(--tinte);text-wrap:balance}
+main .bk__anriss{margin:0;font-size:15px;line-height:1.55;color:color-mix(in srgb, var(--tinte) 66%, transparent);
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+main .bk__pillen{margin:auto 0 0;padding-top:8px;display:flex;flex-wrap:wrap;gap:8px}
+main .bk__pillen span{padding:6px 12px;border-radius:var(--r-pille);background:#F3F1EC;font-size:13px;font-weight:500;color:var(--tinte)}
+main .bk--breit{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(14px,1.6vw,24px)}
+main .bk--breit .bk__bild{aspect-ratio:auto;min-height:clamp(260px,26vw,380px)}
+main .bk--breit .bk__text{padding:clamp(10px,1vw,16px) clamp(8px,1vw,14px) clamp(8px,.8vw,12px) 0}
+main .bk--breit .bk__titel{font-size:clamp(24px,2.1vw,34px)}
+@media (max-width:760px){
+  main .bk-raster{grid-template-columns:minmax(0,1fr)!important}
+  main .bk--breit{grid-template-columns:minmax(0,1fr)}
+  main .bk--breit .bk__bild{aspect-ratio:16 / 10;min-height:0}
+  main .bk--breit .bk__text{padding:clamp(16px,1.4vw,22px) 10px 8px}
+}
