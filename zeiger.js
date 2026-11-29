@@ -10,7 +10,7 @@ punkt.className = 'zeiger__punkt';
 ring.className  = 'zeiger__ring';
 const wort = document.createElement('span');
 wort.className = 'zeiger__wort';
-wort.textContent = 'Projekt ansehen';
+wort.innerHTML = 'Projekt<br>ansehen';
 ring.appendChild(wort);
 wurzel.appendChild(punkt);
 wurzel.appendChild(ring);
@@ -177,8 +177,6 @@ const t = e.target;
 if (t && t.closest && t.closest(KLICKBAR)) ring.classList.add('zeigt');
 else ring.classList.remove('zeigt');
 const karte = t && t.closest && t.closest('.werk');
-const vorher = wurzel.classList.contains('aufKarte');
-if (karte && !vorher) { r.x = e.clientX; r.y = e.clientY; setze(ring, r.x, r.y); }
 wurzel.classList.toggle('aufKarte', !!karte);
 nachsehen(t, e.clientX, e.clientY);
 }, { passive: true });
@@ -235,7 +233,7 @@ letzt = jetzt;
 const s = dt / 16.667;
 const kp = 1 - Math.pow(1 - K_PUNKT, s);
 const aufKarte = wurzel.classList.contains('aufKarte');
-const kr = aufKarte ? 1 : (1 - Math.pow(1 - K_RING, s));
+const kr = 1 - Math.pow(1 - K_RING, s);  /* auf Karten gleiches Tempo wie sonst (Auftraggeber 29.11.) */
 p.x = misch(p.x, ziel.x, kp);
 p.y = misch(p.y, ziel.y, kp);
 r.x = misch(r.x, ziel.x, kr);
