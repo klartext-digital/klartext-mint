@@ -120,16 +120,16 @@ setTimeout(function(){document.documentElement.classList.remove("laedt")},8000)}
 </header>
 
 <main>
-  <section class="unter">
-    <a class="zurueck" href="../index.html" data-rein>
-      <i aria-hidden="true">←</i><span>Zur Startseite</span></a>
-    <span class="chip" data-rein>Blog</span>
-    <h1 data-rein-zeilen><span>Gedanken &amp; Ideen.</span></h1>
-    <p class="brush" data-rein>Kurze Texte über Marken, die hängen bleiben.</p>
+  <!-- ══ Kopf wie Über uns (Auftraggeber 29.11.2026) ══ -->
+  <section class="uu-kopf uu-kopf--leistung">
+    <img class="uu-kopf__bild" src="../bilder/blog-kopf.jpg" sizes="100vw" alt="" width="2400" height="1340" fetchpriority="high" decoding="async">
+    <p class="uu-klein uu-kopf__l">Leitfäden und Standpunkte</p>
+    <h1 class="uu-kopf__titel" style="--zeichen:5"><span>Blog<i>.</i></span></h1>
+    <p class="uu-klein uu-kopf__r">Klartext Digital</p>
   </section>
 
-  <section class="uebersicht">
-    <div class="lesegitter">
+  <section class="uebersicht bk-flaeche">
+    <div class="lesegitter bk-raster">
       <!-- Diese Karten erzeugt der Build aus den Dateien in blog/
            (scripts/build.py, blog_karten_html). Hier nichts von Hand
            pflegen: der Inhalt wird bei jedem Bau vollstaendig ersetzt.

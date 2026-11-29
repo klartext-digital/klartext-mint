@@ -90,30 +90,39 @@ def blog_beitraege():
    'sortierung':(1,int(t.group(3)),MONATE.get(t.group(2)[:3],0),int(t.group(1))) if t else (0,meta.get('rang',0),0,0),
    'bild':bildpfad,'anriss':anriss,'minuten':minuten,
    'person':BLOG_AUTOREN.get(stamm),
+   'art':'Leitfaden' if ordner else 'Standpunkt',
   })
  aus.sort(key=lambda b:b['sortierung'],reverse=True)
  return aus
 
 def blog_karten_html(beitraege):
+ # Aufbau nach ignitx.framer.website/blogs (Auftraggeber 29.11.2026):
+ # der neueste Beitrag als breite Karte (Bild links, Text rechts), alle
+ # weiteren im Zweierraster. Datum mit Kalender-Zeichen, Titel, Anriss,
+ # Pillen (Lesezeit, Art). Keine Person mehr auf der Karte.
+ kal=('<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" '
+      'stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/>'
+      '<path d="M3.5 9.5h17M8 3.5v3M16 3.5v3"/></svg>')
+ uhr=('<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" '
+      'stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>')
+ THEMEN=[('google-ads','Werbung'),('budget','Budget'),('seo','SEO'),('chatgpt','SEO'),('google-unternehmensprofil','SEO'),
+         ('vorne-bleiben','SEO'),('website','Website'),('newsletter','E-Mail'),('social','Social Media'),('rhythmus','Social Media'),
+         ('ki-','KI'),('branding','Branding'),('marke','Branding'),('wettbewerb','Branding')]
  teile=[]
- for b in beitraege:
-  person=''
-  if b['person']:
-   person=('\n          <span class="lese__wer">'
-           f'\n            <img src="../bilder/{b["person"]["bild"]}" alt="" loading="lazy">'
-           f'\n            <span><b>{escape(b["person"]["name"])}</b><i>{escape(b["person"]["rolle"])}</i></span>'
-           '\n          </span>')
+ for i,b in enumerate(beitraege):
+  breit=' bk--breit' if i==0 else ''
+  thema=next((t for k,t in THEMEN if k in b['stamm']),'Marketing')
+  if b['datum']: zeichen,wann,pillen=kal,escape(b['datum']),[thema,f"{b['minuten']} Min Lesezeit"]
+  else: zeichen,wann,pillen=uhr,f"{b['minuten']} Min Lesezeit",[thema,b['art']]
   teile.append(
-   f'\n      <a class="lese" href="{b["datei"]}" data-rein>'
-   '\n        <div class="lese__oben">'
-   f'\n          <p class="lese__meta"><span class="lese__zeit">*{b["minuten"]} Min Lesezeit</span>'
-   + (f'<span class="lese__datum">{escape(b["datum"])}</span>' if b['datum'] else '')
-   + '</p>'
-   f'\n          <h3 class="lese__titel">{escape(b["titel"])}</h3>'
-   f'\n          <p class="lese__anriss">{b["anriss"]}</p>'
-   f'{person}'
+   f'\n      <a class="lese bk{breit}" href="{b["datei"]}" data-rein>'
+   f'\n        <div class="bk__bild"><img src="../{b["bild"]}" alt="" loading="lazy"></div>'
+   '\n        <div class="bk__text">'
+   f'\n          <p class="bk__datum">{zeichen}<span>{wann}</span></p>'
+   f'\n          <h3 class="bk__titel">{escape(b["titel"])}</h3>'
+   f'\n          <p class="bk__anriss">{b["anriss"]}</p>'
+   '\n          <p class="bk__pillen">'+''.join(f'<span>{x}</span>' for x in pillen)+'</p>'
    '\n        </div>'
-   f'\n        <div class="lese__bild"><img src="../{b["bild"]}" alt="" loading="lazy"></div>'
    '\n      </a>')
  return ''.join(teile)
 
@@ -339,10 +348,10 @@ for source,route in ROUTES.items():
  # Der assert ist Absicht — ein stiller Fehlschlag wuerde die Uebersicht
  # einfrieren, ohne dass es jemand merkt.
  if route=='blog/':
-  raster=re.search(r'(<div class="lesegitter">)([\s\S]*?)(\n    </div>\n  </section>)',s)
+  raster=re.search(r'(<div class="lesegitter[^"]*">)([\s\S]*?)(\n    </div>\n  </section>)',s)
   assert raster, 'Kartenraster in blog/index.html nicht gefunden — Aufbau geaendert?'
   karten=blog_karten_html(blog_beitraege())
-  assert karten.count('<a class="lese"')>=1, 'Keine Blogbeitraege gelesen'
+  assert karten.count('<a class="lese')>=1, 'Keine Blogbeitraege gelesen'
   s=s[:raster.start(2)]+karten+s[raster.end(2):]
  # Defer external scripts in document order. They still run before DOMContentLoaded.
  s=re.sub(r'<script src="([^"]+)"',r'<script defer src="\1"',s)
