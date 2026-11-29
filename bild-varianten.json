@@ -357,6 +357,10 @@
     {
       "path": "bilder/sm-plan-1200.webp",
       "width": 1200
+    },
+    {
+      "path": "bilder/sm-plan-1920.webp",
+      "width": 1920
     }
   ],
   "bilder/sm-kanaele.jpg": [
@@ -371,6 +375,10 @@
     {
       "path": "bilder/sm-kanaele-1200.webp",
       "width": 1200
+    },
+    {
+      "path": "bilder/sm-kanaele-1920.webp",
+      "width": 1920
     }
   ],
   "bilder/sm-reels.jpg": [
@@ -475,6 +483,10 @@
     {
       "path": "bilder/pf-plattformen-1200.webp",
       "width": 1200
+    },
+    {
+      "path": "bilder/pf-plattformen-1920.webp",
+      "width": 1920
     }
   ],
   "bilder/pf-tracking.jpg": [
@@ -633,6 +645,10 @@
     {
       "path": "bilder/wd-barriere-1200.webp",
       "width": 1200
+    },
+    {
+      "path": "bilder/wd-barriere-1920.webp",
+      "width": 1920
     }
   ],
   "bilder/wd-pflege.jpg": [
@@ -1664,6 +1680,24 @@
     },
     {
       "path": "bilder/seo-kopf-1920.webp",
+      "width": 1920
+    }
+  ],
+  "bilder/abo-kopf.jpg": [
+    {
+      "path": "bilder/abo-kopf-480.webp",
+      "width": 480
+    },
+    {
+      "path": "bilder/abo-kopf-626.webp",
+      "width": 626
+    },
+    {
+      "path": "bilder/abo-kopf-1200.webp",
+      "width": 1200
+    },
+    {
+      "path": "bilder/abo-kopf-1920.webp",
       "width": 1920
     }
   ]
