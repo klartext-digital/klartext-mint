@@ -22,7 +22,7 @@
      eines davon flog beim Aufblenden sichtbar heran. */
   const wort = document.createElement('span');
   wort.className = 'zeiger__wort';
-  wort.textContent = 'Projekt ansehen';
+  wort.innerHTML = 'Projekt<br>ansehen';
   ring.appendChild(wort);
   wurzel.appendChild(punkt);
   wurzel.appendChild(ring);
@@ -239,10 +239,8 @@
     if (t && t.closest && t.closest(KLICKBAR)) ring.classList.add('zeigt');
     else ring.classList.remove('zeigt');
     const karte = t && t.closest && t.closest('.werk');
-    const vorher = wurzel.classList.contains('aufKarte');
     /* Beim Betreten springt der Ring auf den Zeiger — von dort waechst
        er zum Knopf, statt aus seiner Nachlaufposition heranzuziehen. */
-    if (karte && !vorher) { r.x = e.clientX; r.y = e.clientY; setze(ring, r.x, r.y); }
     wurzel.classList.toggle('aufKarte', !!karte);
     nachsehen(t, e.clientX, e.clientY);
   }, { passive: true });
@@ -329,7 +327,7 @@
     /* Als Knopf folgt der Ring ohne Verzoegerung — ein 108 Punkte
        grosses Feld, das nachzieht, wirkt wie ein eigenes Objekt. */
     const aufKarte = wurzel.classList.contains('aufKarte');
-    const kr = aufKarte ? 1 : (1 - Math.pow(1 - K_RING, s));
+    const kr = 1 - Math.pow(1 - K_RING, s);  /* auf Karten gleiches Tempo wie sonst (Auftraggeber 29.11.) */
 
     p.x = misch(p.x, ziel.x, kp);
     p.y = misch(p.y, ziel.y, kp);
