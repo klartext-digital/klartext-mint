@@ -1700,5 +1700,23 @@
       "path": "bilder/abo-kopf-1920.webp",
       "width": 1920
     }
+  ],
+  "bilder/am-kopf.jpg": [
+    {
+      "path": "bilder/am-kopf-800.webp",
+      "width": 800
+    },
+    {
+      "path": "bilder/am-kopf-1600.webp",
+      "width": 1600
+    },
+    {
+      "path": "bilder/am-kopf-2400.webp",
+      "width": 2400
+    },
+    {
+      "path": "bilder/am-kopf-3168.webp",
+      "width": 3168
+    }
   ]
 }
