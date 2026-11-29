@@ -6751,3 +6751,6 @@ main ~ * .fuss__sozial a.mlink,.fuss__sozial a.mlink{display:inline-grid!importa
    Leistungs-Box schlicht hell. */
 main .werke::before,main .werke::after{background:none!important;content:none!important}
 main .dienste__block{background:#FFFFFF!important}
+/* Projektkarten: Kreis kleiner, Schrift zweizeilig und vollstaendig im Kreis */
+.zeiger.aufKarte .zeiger__ring{width:84px;height:84px}
+.zeiger__wort{white-space:normal;text-align:center;font-size:12px;line-height:1.12}
