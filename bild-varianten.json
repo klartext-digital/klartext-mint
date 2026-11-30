@@ -1732,5 +1732,37 @@
       "path": "bilder/blog-kopf-2400.webp",
       "width": 2400
     }
+  ],
+  "bilder/gcb-kopf.jpg": [
+    {
+      "path": "bilder/gcb-kopf-800.webp",
+      "width": 800
+    },
+    {
+      "path": "bilder/gcb-kopf-1600.webp",
+      "width": 1600
+    },
+    {
+      "path": "bilder/gcb-kopf-2400.webp",
+      "width": 2400
+    },
+    {
+      "path": "bilder/gcb-kopf-3168.webp",
+      "width": 3168
+    }
+  ],
+  "bilder/gcb-vorschau.jpg": [
+    {
+      "path": "bilder/gcb-vorschau-480.webp",
+      "width": 480
+    },
+    {
+      "path": "bilder/gcb-vorschau-900.webp",
+      "width": 900
+    },
+    {
+      "path": "bilder/gcb-vorschau-1600.webp",
+      "width": 1600
+    }
   ]
 }
