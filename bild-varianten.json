@@ -1764,5 +1764,37 @@
       "path": "bilder/gcb-vorschau-1600.webp",
       "width": 1600
     }
+  ],
+  "bilder/plue-kopf.jpg": [
+    {
+      "path": "bilder/plue-kopf-800.webp",
+      "width": 800
+    },
+    {
+      "path": "bilder/plue-kopf-1600.webp",
+      "width": 1600
+    },
+    {
+      "path": "bilder/plue-kopf-2400.webp",
+      "width": 2400
+    },
+    {
+      "path": "bilder/plue-kopf-3168.webp",
+      "width": 3168
+    }
+  ],
+  "bilder/plue-vorschau.jpg": [
+    {
+      "path": "bilder/plue-vorschau-480.webp",
+      "width": 480
+    },
+    {
+      "path": "bilder/plue-vorschau-900.webp",
+      "width": 900
+    },
+    {
+      "path": "bilder/plue-vorschau-1600.webp",
+      "width": 1600
+    }
   ]
 }
