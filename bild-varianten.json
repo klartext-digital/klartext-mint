@@ -1882,5 +1882,197 @@
       "path": "bilder/cl-kopf-3200.webp",
       "width": 3200
     }
+  ],
+  "bilder/pl-sel-1.jpg": [
+    {
+      "path": "bilder/pl-sel-1-480.webp",
+      "width": 480
+    },
+    {
+      "path": "bilder/pl-sel-1-900.webp",
+      "width": 900
+    },
+    {
+      "path": "bilder/pl-sel-1-1600.webp",
+      "width": 1600
+    }
+  ],
+  "bilder/pl-sel-2.jpg": [
+    {
+      "path": "bilder/pl-sel-2-480.webp",
+      "width": 480
+    },
+    {
+      "path": "bilder/pl-sel-2-900.webp",
+      "width": 900
+    },
+    {
+      "path": "bilder/pl-sel-2-1600.webp",
+      "width": 1600
+    }
+  ],
+  "bilder/pl-sel-3.jpg": [
+    {
+      "path": "bilder/pl-sel-3-480.webp",
+      "width": 480
+    },
+    {
+      "path": "bilder/pl-sel-3-900.webp",
+      "width": 900
+    },
+    {
+      "path": "bilder/pl-sel-3-1600.webp",
+      "width": 1600
+    }
+  ],
+  "bilder/pl-sel-4.jpg": [
+    {
+      "path": "bilder/pl-sel-4-480.webp",
+      "width": 480
+    },
+    {
+      "path": "bilder/pl-sel-4-900.webp",
+      "width": 900
+    },
+    {
+      "path": "bilder/pl-sel-4-1600.webp",
+      "width": 1600
+    }
+  ],
+  "bilder/gcb-moon-1.jpg": [
+    {
+      "path": "bilder/gcb-moon-1-480.webp",
+      "width": 480
+    },
+    {
+      "path": "bilder/gcb-moon-1-900.webp",
+      "width": 900
+    },
+    {
+      "path": "bilder/gcb-moon-1-1600.webp",
+      "width": 1600
+    }
+  ],
+  "bilder/gcb-moon-2.jpg": [
+    {
+      "path": "bilder/gcb-moon-2-480.webp",
+      "width": 480
+    },
+    {
+      "path": "bilder/gcb-moon-2-900.webp",
+      "width": 900
+    },
+    {
+      "path": "bilder/gcb-moon-2-1600.webp",
+      "width": 1600
+    }
+  ],
+  "bilder/gcb-moon-3.jpg": [
+    {
+      "path": "bilder/gcb-moon-3-480.webp",
+      "width": 480
+    },
+    {
+      "path": "bilder/gcb-moon-3-900.webp",
+      "width": 900
+    },
+    {
+      "path": "bilder/gcb-moon-3-1600.webp",
+      "width": 1600
+    }
+  ],
+  "bilder/gcb-moon-4.jpg": [
+    {
+      "path": "bilder/gcb-moon-4-480.webp",
+      "width": 480
+    },
+    {
+      "path": "bilder/gcb-moon-4-900.webp",
+      "width": 900
+    },
+    {
+      "path": "bilder/gcb-moon-4-1600.webp",
+      "width": 1600
+    }
+  ],
+  "bilder/gcb-moon-5.jpg": [
+    {
+      "path": "bilder/gcb-moon-5-480.webp",
+      "width": 480
+    },
+    {
+      "path": "bilder/gcb-moon-5-900.webp",
+      "width": 900
+    },
+    {
+      "path": "bilder/gcb-moon-5-1600.webp",
+      "width": 1600
+    }
+  ],
+  "bilder/gcb-moon-6.jpg": [
+    {
+      "path": "bilder/gcb-moon-6-480.webp",
+      "width": 480
+    },
+    {
+      "path": "bilder/gcb-moon-6-900.webp",
+      "width": 900
+    },
+    {
+      "path": "bilder/gcb-moon-6-1600.webp",
+      "width": 1600
+    }
+  ],
+  "bilder/gcb-moon-7.jpg": [
+    {
+      "path": "bilder/gcb-moon-7-480.webp",
+      "width": 480
+    },
+    {
+      "path": "bilder/gcb-moon-7-900.webp",
+      "width": 900
+    },
+    {
+      "path": "bilder/gcb-moon-7-1600.webp",
+      "width": 1600
+    }
+  ],
+  "bilder/gcb-moon-8.jpg": [
+    {
+      "path": "bilder/gcb-moon-8-480.webp",
+      "width": 480
+    },
+    {
+      "path": "bilder/gcb-moon-8-900.webp",
+      "width": 900
+    },
+    {
+      "path": "bilder/gcb-moon-8-1600.webp",
+      "width": 1600
+    }
+  ],
+  "bilder/gcb-moon-9.jpg": [
+    {
+      "path": "bilder/gcb-moon-9-480.webp",
+      "width": 480
+    },
+    {
+      "path": "bilder/gcb-moon-9-900.webp",
+      "width": 900
+    },
+    {
+      "path": "bilder/gcb-moon-9-1600.webp",
+      "width": 1600
+    }
+  ],
+  "bilder/gcb-stress-kv.jpg": [
+    {
+      "path": "bilder/gcb-stress-kv-480.webp",
+      "width": 480
+    },
+    {
+      "path": "bilder/gcb-stress-kv-900.webp",
+      "width": 900
+    }
   ]
 }
