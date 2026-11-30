@@ -6820,3 +6820,17 @@ main .reels__reihe--eins .reels__text{grid-column:auto!important}
   main .reels__reihe.reels__reihe--eins{grid-template-columns:minmax(0,1fr)!important}
   main .reels__reihe--eins .reel{width:min(100%, 480px)}
 }
+
+/* Red Bull: zwei Querfilme nebeneinander auf der Medienbreite (30.11.2026) */
+main .reels--filme .reels__reihe--filme{grid-template-columns:repeat(2,minmax(0,1fr))!important;width:var(--breite-schmal);max-width:none;margin-left:auto;margin-right:auto}
+main .reels--filme{max-width:none;padding:0}
+main .reels--filme .kopfzeile{width:min(var(--maxw), 100vw - 2 * var(--pad));margin-left:auto;margin-right:auto}
+@media (max-width:700px){ main .reels--filme .reels__reihe--filme{grid-template-columns:minmax(0,1fr)!important} }
+/* PLÜ: zwei Reels gross neben dem Text, Hoehe passt in den Bildschirm (30.11.2026) */
+main .reels__reihe.reels__reihe--gross{grid-template-columns:minmax(0,1fr) repeat(2, min(30%, calc((100svh - 160px) * 9 / 16)))!important;
+  column-gap:clamp(16px,2vw,32px);align-items:center}
+main .reels__reihe--gross .reels__text{grid-column:auto!important;padding-right:clamp(8px,2vw,40px)}
+@media (max-width:1000px){
+  main .reels__reihe.reels__reihe--gross{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  main .reels__reihe--gross .reels__text{grid-column:1 / -1!important}
+}
