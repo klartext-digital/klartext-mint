@@ -6755,20 +6755,6 @@ main .dienste__block{background:#FFFFFF!important}
 .zeiger.aufKarte .zeiger__ring{width:84px;height:84px}
 .zeiger__wort{white-space:normal;text-align:center;font-size:12px;line-height:1.12}
 
-/* ══ Umfang-Karten: echtes Foto sichtbar oben, Text darunter (29.11.2026) ══
-   Vorher lag das Bild unsichtbar hinter der Karte und kam nur beim Hover
-   mit halber Deckkraft. Kein Amber-Lichtschein mehr. */
-main .umfang__karte{--kp:clamp(20px,1.7vw,28px);padding:var(--kp);padding-top:0;min-height:0;gap:8px}
-main .umfang__bild{position:relative;inset:auto;z-index:0;display:block;
-  width:calc(100% + 2 * var(--kp));height:auto;aspect-ratio:16 / 10;max-width:none;
-  margin:0 calc(-1 * var(--kp)) 10px;object-fit:cover;object-position:var(--bildpos,50% 50%);
-  opacity:1!important;filter:saturate(1.02);transition:filter var(--t-bild) var(--kurve-rein)}
-main .umfang__karte::after{content:none}
-main .umfang__karte h3,main .umfang__karte p{max-width:none}
-main .umfang__karte h3{min-height:0}
-main .umfang__karte:hover{background:var(--tinte-2);box-shadow:0 22px 54px -18px rgb(0 0 0 / .45)}
-main .umfang__karte:hover .umfang__bild{filter:saturate(1.08) brightness(1.04)}
-
 /* ══ Blog-Uebersicht nach Vorlage ignitx/blogs (29.11.2026) ══
    Neuester Beitrag breit (Bild links, Text rechts), Rest im Zweierraster.
    Helle Karten auf dem Seitengrund, Bild mit Innenabstand, Pillen unten. */
@@ -6824,3 +6810,13 @@ main .reels__reihe.reels__reihe--mit-text{--tb:min(var(--maxw), 100vw - 2 * var(
 /* Ein Reel mit Text: Text ueber drei Spalten, Film in der vierten (gleiche Groesse wie zwei Reels). */
 main .reels__reihe--eins .reels__text{grid-column:span 3}
 @media (max-width:1000px){ main .reels__reihe--eins .reels__text{grid-column:1 / -1} }
+
+/* PLÜ: ein einzelnes Reel steht gross neben dem Text (30.11.2026).
+   Breite folgt der Fensterhoehe, damit der ganze Film auf einen Blick passt. */
+main .reels__reihe.reels__reihe--eins{grid-template-columns:minmax(0,1fr) min(46%, calc((100svh - 160px) * 9 / 16))!important;
+  column-gap:clamp(32px,6vw,120px);align-items:center}
+main .reels__reihe--eins .reels__text{grid-column:auto!important}
+@media (max-width:1000px){
+  main .reels__reihe.reels__reihe--eins{grid-template-columns:minmax(0,1fr)!important}
+  main .reels__reihe--eins .reel{width:min(100%, 480px)}
+}

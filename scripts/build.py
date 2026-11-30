@@ -76,6 +76,16 @@ def blog_beitraege():
   # Nur ein echtes Datum zaehlt. Sonst griff das FAQ-Etikett im Artikel und
   # die Karte zeigte "FAQ" an Stelle des Datums (gefunden 21.11.2026).
   if not t: datum=''
+  # Leitfaeden tragen kein Datum im Artikel. Dann gilt der Tag, an dem die
+  # Datei erstmals veroeffentlicht wurde (erster Commit), Auftraggeber 30.11.2026.
+  if not datum:
+   try:
+    import subprocess
+    tag=subprocess.run(['git','log','--diff-filter=A','--format=%as','-1','--',str(p)],cwd=ROOT,capture_output=True,text=True,timeout=10).stdout.strip()
+    if tag:
+     j,mo,d=tag.split('-');mn=['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'][int(mo)-1]
+     datum=f'{int(d)}. {mn} {j}'
+   except Exception: pass
   bild=re.search(r'artikel__bild"[\s\S]*?src="(?:\.\./)+([^"]+)"',k)
   bildpfad=bild.group(1) if bild else meta.get('image','')
   absatz=re.search(r'<article class="artikel[^"]*"[^>]*>\s*<p>([\s\S]*?)</p>',k)
