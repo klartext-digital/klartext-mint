@@ -167,6 +167,7 @@ META = {
  "projekte/red-bull/": ("Red Bull × Grand Casino Baden | Klartext Digital", "Content und Fotografie für zwei Drinks zur Winter Edition, umgesetzt in der Bar im Grand Casino Baden."),
  "projekte/aesthetics-medical/": ("Aesthetics Medical: Social Media | Klartext Digital", "Social Media und Reels für die Aesthetics Medical AG am Utoquai in Zürich: Behandlungen verständlich zeigen statt erklären müssen."),
  "projekte/plue/": ("PLÜ Restaurant & Lounge: Foodfotografie | Klartext Digital", "Foodfotografie für das PLÜ Restaurant & Lounge im Grand Casino Baden: Gerichte am Tisch fotografiert, im Licht des Hauses, für Social Media."),
+ "projekte/claudia/": ("Claudia: Personal Brand | Klartext Digital", "Personal Brand und Influencer-Content für Claudia: Fotos und Reels, geshootet in Luzern."),
  "projekte/polsterei-janssen/": ("Polsterei Janssen: Website | Klartext Digital", "Neue Website für die Polsterei Janssen in Krefeld: Vorher und Nachher zum Ziehen, sieben Leistungen auf einen Blick, Anfrage in vier Schritten."),
  "projekte/fabio-soltani/": ("Fabio Soltani Interieur: Website | Klartext Digital", "Website für Fabio Soltani Interieur Manufaktur in Wädenswil: Polsterei und Teppiche in vierter Generation, mit Film, Vorher und Nachher und Terminbuchung."),
  "projekte/q-punkt/": ("Q Punkt Gebäudetechnik: Website | Klartext Digital", "Website für die Q Punkt Gebäudetechnik AG in Otelfingen: Leistungen von Energiekonzept bis Sanitär, Referenzen, Ratgeber und Fotos vom eigenen Team."),
