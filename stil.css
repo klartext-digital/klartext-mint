@@ -6818,3 +6818,9 @@ main .reels:has(.reels__reihe--mit-text) .reels__reihe{margin-top:0}
 main .reels__text .chip{background:none!important;padding:0!important;border:0!important;border-radius:0!important;
   font-size:clamp(12px,.95vw,15px)!important;font-weight:500!important;letter-spacing:.01em!important;color:var(--tinte)!important;box-shadow:none!important}
 main .reels__text .chip::before{content:none!important;display:none!important}
+/* Reels mit Text: die Reihe steht auf der Textkante (nicht SCHMAL), sonst ragt
+   der Titel als einziger aus der Kante (Auftraggeber 30.11.2026). */
+main .reels__reihe.reels__reihe--mit-text{--tb:min(var(--maxw), 100vw - 2 * var(--pad));width:var(--tb)!important;margin-left:calc((100% - var(--tb)) / 2)!important;margin-right:calc((100% - var(--tb)) / 2)!important}
+/* Ein Reel mit Text: Text ueber drei Spalten, Film in der vierten (gleiche Groesse wie zwei Reels). */
+main .reels__reihe--eins .reels__text{grid-column:span 3}
+@media (max-width:1000px){ main .reels__reihe--eins .reels__text{grid-column:1 / -1} }
