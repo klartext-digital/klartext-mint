@@ -1864,5 +1864,23 @@
       "path": "bilder/cl-6-900.webp",
       "width": 900
     }
+  ],
+  "bilder/cl-kopf.jpg": [
+    {
+      "path": "bilder/cl-kopf-800.webp",
+      "width": 800
+    },
+    {
+      "path": "bilder/cl-kopf-1600.webp",
+      "width": 1600
+    },
+    {
+      "path": "bilder/cl-kopf-2400.webp",
+      "width": 2400
+    },
+    {
+      "path": "bilder/cl-kopf-3200.webp",
+      "width": 3200
+    }
   ]
 }

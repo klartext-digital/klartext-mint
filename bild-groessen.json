@@ -75,5 +75,6 @@
   "bilder/gcb-kopf.jpg": "100vw",
   "bilder/gcb-vorschau.jpg": "(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 25vw",
   "bilder/plue-kopf.jpg": "100vw",
-  "bilder/plue-vorschau.jpg": "(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 25vw"
+  "bilder/plue-vorschau.jpg": "(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 25vw",
+  "bilder/cl-kopf.jpg": "100vw"
 }
