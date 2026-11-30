@@ -6834,3 +6834,19 @@ main .reels__reihe--gross .reels__text{grid-column:auto!important;padding-right:
   main .reels__reihe.reels__reihe--gross{grid-template-columns:repeat(2,minmax(0,1fr))!important}
   main .reels__reihe--gross .reels__text{grid-column:1 / -1!important}
 }
+
+/* Vier Produktbilder in einer Reihe (PLÜ Selection, 30.11.2026) */
+.galerie__raster--vier{grid-template-columns:repeat(4,minmax(0,1fr))}
+.galerie__raster--vier .galerie__bild img{aspect-ratio:4 / 5}
+@media (max-width:800px){ .galerie__raster--vier{grid-template-columns:repeat(2,minmax(0,1fr))} }
+/* Standbild im Reel-Format (Key Visual neben dem Reel) */
+.reel--bild img{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;border-radius:var(--r-gross);background:var(--creme-2)}
+/* Fabio: drei Reels neben dem Text (30.11.2026) */
+main .reels__reihe.reels__reihe--drei{grid-template-columns:minmax(0,1fr) repeat(3, min(22%, calc((100svh - 160px) * 9 / 16)))!important;
+  column-gap:clamp(12px,1.6vw,24px);align-items:center}
+main .reels__reihe--drei .reels__text{grid-column:auto!important;padding-right:clamp(8px,1.6vw,32px)}
+@media (max-width:1000px){
+  main .reels__reihe.reels__reihe--drei{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  main .reels__reihe--drei .reels__text{grid-column:1 / -1!important}
+}
+@media (max-width:560px){ main .reels__reihe.reels__reihe--drei{grid-template-columns:repeat(2,minmax(0,1fr))!important} }
