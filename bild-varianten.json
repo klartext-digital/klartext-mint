@@ -1796,5 +1796,73 @@
       "path": "bilder/plue-vorschau-1600.webp",
       "width": 1600
     }
+  ],
+  "bilder/cl-1.jpg": [
+    {
+      "path": "bilder/cl-1-480.webp",
+      "width": 480
+    },
+    {
+      "path": "bilder/cl-1-900.webp",
+      "width": 900
+    },
+    {
+      "path": "bilder/cl-1-1600.webp",
+      "width": 1600
+    }
+  ],
+  "bilder/cl-2.jpg": [
+    {
+      "path": "bilder/cl-2-480.webp",
+      "width": 480
+    },
+    {
+      "path": "bilder/cl-2-900.webp",
+      "width": 900
+    },
+    {
+      "path": "bilder/cl-2-1600.webp",
+      "width": 1600
+    }
+  ],
+  "bilder/cl-3.jpg": [
+    {
+      "path": "bilder/cl-3-480.webp",
+      "width": 480
+    },
+    {
+      "path": "bilder/cl-3-900.webp",
+      "width": 900
+    }
+  ],
+  "bilder/cl-4.jpg": [
+    {
+      "path": "bilder/cl-4-480.webp",
+      "width": 480
+    },
+    {
+      "path": "bilder/cl-4-900.webp",
+      "width": 900
+    }
+  ],
+  "bilder/cl-5.jpg": [
+    {
+      "path": "bilder/cl-5-480.webp",
+      "width": 480
+    },
+    {
+      "path": "bilder/cl-5-900.webp",
+      "width": 900
+    }
+  ],
+  "bilder/cl-6.jpg": [
+    {
+      "path": "bilder/cl-6-480.webp",
+      "width": 480
+    },
+    {
+      "path": "bilder/cl-6-900.webp",
+      "width": 900
+    }
   ]
 }

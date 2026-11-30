@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+.lader{display:none}
+.laedt{overflow:hidden}.laedt body{overflow:hidden}
+/* Ladeschirm "Flug durch die Schrift" (Auftraggeber 28.11.2026, Entwurf H):
+   Durch "klartext." sieht man das Kopfbild; bei 100 % zoomt das Wort mittig
+   auf, bis das Kopfbild den Schirm fuellt, dann blendet die Seite ein. */
+.laedt .lader{display:block;position:fixed;inset:0;z-index:200;isolation:isolate;overflow:hidden;background:#120C08;color:#0E0D0B;font-family:Inter,system-ui,sans-serif;transition:opacity .5s cubic-bezier(.44,0,.56,1)}
+.laedt .korn{z-index:201}
+.lader__bild{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+.lader__deck{position:absolute;inset:0;background:#F3F1EC;mix-blend-mode:lighten;display:grid;place-items:center;transition:opacity .45s ease .4s}
+.lader__wort{margin:0;font-family:Inter,system-ui,sans-serif;font-weight:800;letter-spacing:-.06em;line-height:.8;font-size:min(17vw,30vh);color:#000;white-space:nowrap;transform:translateY(-6%);transform-origin:50% 50%;transition:transform 1.05s cubic-bezier(.7,0,.25,1)}
+.lader__wort i{font-style:normal;color:#F5A524}
+.lader__ui{position:absolute;inset:0;pointer-events:none;transition:opacity .3s ease}
+.lader__oben{position:absolute;left:clamp(20px,3vw,52px);right:clamp(20px,3vw,52px);top:clamp(18px,2.4vw,40px);display:flex;justify-content:space-between;align-items:center;gap:16px}
+.lader__oben img{width:clamp(150px,15vw,250px);height:auto;display:block}
+.lader__klein{margin:0;font-weight:500;font-size:clamp(11px,.9vw,14px);letter-spacing:.04em;text-transform:uppercase}
+.lader__zahl{position:absolute;left:clamp(14px,2.4vw,40px);bottom:clamp(4px,.8vw,14px);font-weight:800;letter-spacing:-.055em;line-height:.82;font-size:clamp(100px,17vw,290px);font-variant-numeric:tabular-nums}
+.lader__zahl i{font-style:normal;font-size:.5em;letter-spacing:-.03em;vertical-align:top;margin-left:.03em}
+.lader__satz{position:absolute;right:clamp(20px,3vw,52px);bottom:clamp(18px,2.4vw,40px);max-width:22ch;text-align:right}
+.lader--zoom .lader__wort{transform:translateY(-6%) scale(70)}
+.lader--zoom .lader__ui{opacity:0}
+.lader--zoom .lader__deck{opacity:0}
+.lader--weg{opacity:0}
+@media (max-width:640px){.lader__wort{font-size:23vw}.lader__satz{left:auto;bottom:auto;top:clamp(64px,10vh,90px);right:clamp(20px,3vw,52px)}}
+@media (prefers-reduced-motion:reduce){.lader__wort,.lader__deck{transition:none}.lader--zoom .lader__wort{transform:translateY(-6%)}}
+</style>
+<meta name="robots" content="noindex, nofollow">
+<title>Claudia: Personal Brand | Klartext Digital</title>
+<meta name="description" content="Personal Brand und Influencer-Content für Claudia: Fotos und Reels, geshootet in Luzern.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%230F4C55'/></svg>">
+<link rel="stylesheet" href="../stil.css">
+<script>/* Der Ladeschirm laeuft beim ersten Aufruf und danach jeden zehnten.
+   Bei jedem Klick auf einen Link waere er kein Auftritt mehr, sondern
+   eine Bremse. Ohne Speicher (privates Fenster) entscheidet der
+   Verweis: von der eigenen Seite kommend bleibt er aus. */
+(function(){var n=0,s=null;try{s=localStorage}catch(e){try{s=sessionStorage}catch(e2){}}
+if(s){try{n=parseInt(s.getItem("kt-lader"),10)||0;s.setItem("kt-lader",String((n+1)%1000))}catch(e){}}
+else if(document.referrer&&document.referrer.indexOf(location.origin)===0){return}
+if(n%10)return;document.documentElement.className+=" laedt";
+setTimeout(function(){document.documentElement.classList.remove("laedt")},8000)})();
+(function(){var b=new URLSearchParams(location.search).get("breite");if(b)document.documentElement.style.setProperty("--maxw",parseInt(b,10)+"px")})()</script>
+
+<link rel="icon" href="../marke/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../marke/favicon-32.png" sizes="32x32">
+<link rel="icon" href="../marke/favicon-dunkel-32.png" sizes="32x32" media="(prefers-color-scheme:dark)">
+<link rel="apple-touch-icon" href="../marke/favicon-180.png">
+</head>
+<body>
+
+<div class="lader" id="lader" aria-hidden="true">
+  <img class="lader__bild" src="../bilder/kopf-haar-1600.webp" alt="" decoding="async">
+  <div class="lader__deck"><p class="lader__wort">klartext<i>.</i></p></div>
+  <div class="lader__ui">
+    <div class="lader__oben"><img src="../marke/kd-logo-schwarz.svg" alt="klartext. digital" width="1350" height="259"><p class="lader__klein">Agentur in Pratteln</p></div>
+    <span class="lader__zahl"><b>0</b><i>%</i></span>
+    <p class="lader__klein lader__satz"></p>
+  </div>
+</div>
+
+
+
+<header class="nav">
+  <div class="nav__pille">
+    <a class="nav__mark nav__mark--zeichen" href="../index.html" aria-label="Klartext Digital: zur Startseite"><img class="mark--hell" src="../marke/zeichen.svg" alt="klartext digital" width="1010" height="916"><img class="mark--dunkel" src="../marke/zeichen-negativ.svg" alt="" aria-hidden="true" width="1010" height="916"></a>
+    <nav class="nav__wege" aria-label="Hauptnavigation">
+      <a class="mlink" href="../arbeiten/index.html"><span class="mlink__bg" aria-hidden="true"></span><span class="mlink__t">Arbeiten</span><span class="mlink__t mlink__t--neu" aria-hidden="true">Arbeiten</span></a>
+      <span class="ndd">
+        <a class="mlink ndd__ausloeser" href="../index.html#leistungen" aria-expanded="false">
+          <span class="mlink__bg" aria-hidden="true"></span>
+          <span class="mlink__t">Leistungen<i class="ndd__chev" aria-hidden="true"></i></span>
+          <span class="mlink__t mlink__t--neu" aria-hidden="true">Leistungen<i class="ndd__chev"></i></span>
+        </a>
+      </span>
+      <a class="mlink" href="../ueber-uns.html"><span class="mlink__bg" aria-hidden="true"></span><span class="mlink__t">Über uns</span><span class="mlink__t mlink__t--neu" aria-hidden="true">Über uns</span></a>
+      <a class="mlink" href="../blog/index.html"><span class="mlink__bg" aria-hidden="true"></span><span class="mlink__t">Blog</span><span class="mlink__t mlink__t--neu" aria-hidden="true">Blog</span></a>
+        <a class="mlink" href="../index.html#preise"><span class="mlink__bg" aria-hidden="true"></span><span class="mlink__t">Preise</span><span class="mlink__t mlink__t--neu" aria-hidden="true">Preise</span></a>
+    </nav>
+    <a class="knopf knopf--akzent nav__cta" href="../index.html#kontakt">
+      <span class="rolle"><span>Gespräch buchen</span><span aria-hidden="true">Gespräch buchen</span></span>
+    </a>
+  </div>
+    <div class="ndd__panel" role="group" aria-label="Leistungen im Überblick" aria-hidden="true">
+    <div class="ndd__inhalt">
+      <div class="ndd__spalte ndd__spalte--liste">
+        <ol class="ndd__liste">
+            <li><a href="../leistungen/branding.html" data-i="0"><span class="ndd__nr">01</span><span class="ndd__name">Marke &amp; Strategie</span><i aria-hidden="true">↗</i></a></li>
+            <li><a href="../leistungen/social-media.html" data-i="1"><span class="ndd__nr">02</span><span class="ndd__name">Social Media &amp; Content</span><i aria-hidden="true">↗</i></a></li>
+            <li><a href="../leistungen/websites.html" data-i="2"><span class="ndd__nr">03</span><span class="ndd__name">Websites</span><i aria-hidden="true">↗</i></a></li>
+            <li><a href="../leistungen/performance.html" data-i="3"><span class="ndd__nr">04</span><span class="ndd__name">Performance Marketing</span><i aria-hidden="true">↗</i></a></li>
+            <li><a href="../leistungen/email-marketing.html" data-i="4"><span class="ndd__nr">05</span><span class="ndd__name">E-Mail Marketing</span><i aria-hidden="true">↗</i></a></li>
+            <li><a href="../seo/index.html" data-i="5"><span class="ndd__nr">06</span><span class="ndd__name">SEO</span><i aria-hidden="true">↗</i></a></li>
+            </ol>
+        <a class="ndd__fuss" href="../leistungen/index.html" tabindex="-1">Alle Leistungen <i aria-hidden="true">↗</i></a>
+      </div>
+      <div class="ndd__vorschau" aria-hidden="true">
+            <div class="ndd__bild">
+          <img src="../bilder/dienst-1.jpg" alt="" class="ist">
+          <img src="../bilder/dienst-2.jpg" alt="">
+          <img src="../bilder/dienst-3.jpg" alt="">
+          <img src="../bilder/dienst-4.jpg" alt="">
+          <img src="../bilder/dienst-5.jpg" alt="">
+          <img src="../bilder/dienst-6.jpg" alt="">
+            </div>
+            <div class="ndd__saetze">
+          <div class="ndd__satz ist"><b>Positionierung, die sitzt</b><span>Markenstrategie, Wortmarke, Farb- und Schriftsystem, Bildsprache und ein Brand Guide, mit dem euer Team selbst weiterarbeitet.</span></div>
+          <div class="ndd__satz"><b>Regelmässig statt sporadisch</b><span>Redaktionsplan für Instagram, TikTok und LinkedIn, Produktion im festen Takt und eine Community, die betreut wird.</span></div>
+          <div class="ndd__satz"><b>Auftritte, die verkaufen</b><span>Konzept, Gestaltung und Umsetzung. Schnell, auffindbar und so gebaut, dass ihr Inhalte selbst pflegen könnt.</span></div>
+          <div class="ndd__satz"><b>Budget, das arbeitet</b><span>Google Ads, Meta Ads, TikTok Ads und LinkedIn Ads mit sauberem Tracking und laufender Optimierung.</span></div>
+          <div class="ndd__satz"><b>Der Kanal, der euch gehört</b><span>Newsletter, automatisierte Strecken und Segmentierung. Keine Plattform dazwischen, keine Reichweite auf Miete.</span></div>
+          <div class="ndd__satz"><b>Gefunden, wenn gesucht wird</b><span>Technische Prüfung, verständliche Inhalte und laufende Auswertung. Als eigenes Projekt oder als Teil des Abos.</span></div>
+            </div>
+          </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ══ Kopf (30.11.2026) ══ -->
+  <section class="fallkopf">
+    <img class="fallkopf__bild" src="../bilder/cl-1.jpg" alt="Claudia im karierten Blazer auf dem Fussgängerstreifen in Luzern" sizes="100vw" fetchpriority="high" style="--bildpos:50% 30%;--bildpos-handy:50% 40%">
+    <div class="fallkopf__inhalt">
+      <a class="fallkopf__zurueck" href="index.html" data-rein><i aria-hidden="true">←</i><span>Projekte</span></a>
+      <h1 class="fallkopf__titel" data-rein>Claudia</h1>
+      <p class="fallkopf__unter" data-rein>Personal Brand und Influencer-Content.<br>Geshootet in Luzern.</p>
+    </div>
+  </section>
+
+  <!-- ══ Ueberblick ══ -->
+  <section class="fallblick">
+    <p class="fallblick__marke" data-rein>Überblick</p>
+    <p class="fallblick__text" data-rein><span>Claudia steht oft für Marken vor der Kamera.</span> Sie macht Fotos und Videos für Brands. Für ihren eigenen Auftritt braucht sie Bilder, die zeigen, wer sie selbst ist.</p>
+  </section>
+
+  <section class="unter__leib">
+    <div class="unter__text" data-rein>
+      <p>Wir haben mit ihr in Luzern geshootet: Fotos in der Stadt und kurze Reels, für ihre eigenen Kanäle und als Visitenkarte für die Arbeit mit Brands.</p>
+    </div>
+  </section>
+
+  <section class="galerie">
+    <div class="kopfzeile sk">
+      <div>
+        <span class="chip" data-rein>Aus dem Shooting</span>
+        <h2 data-rein-zeilen><span>Luzern als Kulisse.</span></h2>
+      </div>
+      <p class="fuehrung" data-rein>Strasse, Fassade, Hauseingang: die Stadt als Hintergrund, die Person im Vordergrund.</p>
+    </div>
+    <div class="galerie__raster galerie__raster--hoch">
+      <figure class="galerie__bild" data-rein><img src="../bilder/cl-1.jpg" alt="Claudia im karierten Blazer mit Sonnenbrille auf dem Fussgängerstreifen in Luzern" loading="lazy"></figure>
+      <figure class="galerie__bild" data-rein><img src="../bilder/cl-2.jpg" alt="Claudia mit grosser Brille vor einer Häuserfassade in Luzern" loading="lazy"></figure>
+      <figure class="galerie__bild" data-rein><img src="../bilder/cl-3.jpg" alt="Claudia im Blazer vor einer alten Holztür" loading="lazy"></figure>
+      <figure class="galerie__bild" data-rein><img src="../bilder/cl-4.jpg" alt="Claudia ganz im Bild vor der Holztür" loading="lazy"></figure>
+      <figure class="galerie__bild" data-rein><img src="../bilder/cl-5.jpg" alt="Claudia mit Sonnenbrille, Nahaufnahme vor der Tür" loading="lazy"></figure>
+      <figure class="galerie__bild" data-rein><img src="../bilder/cl-6.jpg" alt="Claudia im Blazer, Blick zur Seite" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <!-- ══ Reels ══ -->
+  <section class="reels">
+    <div class="reels__reihe reels__reihe--mit-text reels__reihe--gross" data-rein>
+      <div class="reels__text">
+        <div>
+          <span class="chip" data-rein>Reels</span>
+          <h2 data-rein-zeilen><span>Vor der Kamera.</span></h2>
+        </div>
+        <p class="fuehrung" data-rein>Kurze Reels aus Luzern: Look, Bewegung, Stadt.</p>
+      </div>
+      <figure class="reel">
+          <video src="../video/cl-reel-1.mp4" poster="../video/cl-reel-1-poster.jpg"
+                 muted loop playsinline preload="none"></video>
+          <button class="reel__ton" type="button" aria-label="Ton einschalten">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path class="reel__horn" d="M4 9.5h3.4L12 5.6v12.8L7.4 14.5H4z"/>
+              <path class="reel__welle" d="M15.6 9.4a3.6 3.6 0 0 1 0 5.2M18.2 7a7.2 7.2 0 0 1 0 10"/>
+              <path class="reel__kreuz" d="m15.8 10.2 4.4 3.6M20.2 10.2l-4.4 3.6"/>
+            </svg>
+          </button>
+          <figcaption><b>Claudia</b><span>Reel aus Luzern</span></figcaption>
+        </figure>
+      <figure class="reel">
+          <video src="../video/cl-reel-2.mp4" poster="../video/cl-reel-2-poster.jpg"
+                 muted loop playsinline preload="none"></video>
+          <button class="reel__ton" type="button" aria-label="Ton einschalten">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path class="reel__horn" d="M4 9.5h3.4L12 5.6v12.8L7.4 14.5H4z"/>
+              <path class="reel__welle" d="M15.6 9.4a3.6 3.6 0 0 1 0 5.2M18.2 7a7.2 7.2 0 0 1 0 10"/>
+              <path class="reel__kreuz" d="m15.8 10.2 4.4 3.6M20.2 10.2l-4.4 3.6"/>
+            </svg>
+          </button>
+          <figcaption><b>Claudia</b><span>Look mit Tasche</span></figcaption>
+        </figure>
+    </div>
+  </section>
+
+  <!-- ══ Weiter ══ -->
+
+  <section class="ruf">
+    <div class="ruf__karte ruf__karte--knapp" data-rein>
+      <div class="ruf__wort sk">
+        <span class="chip chip--hell" data-rein>Kontakt</span>
+        <h2>Ähnliches vor der Brust?</h2>
+        <p class="ruf__text">Fünfzehn Minuten, ehrliche Einschätzung,
+          keine Verpflichtung.</p>
+        <a class="knopf knopf--akzent gross" href="../index.html#kontakt">
+          <span class="rolle"><span>Gespräch buchen</span><span aria-hidden="true">Gespräch buchen</span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="fuss">
+  <div class="fuss__oben">
+    <div class="fuss__reden">
+      <span class="chip chip--hell" data-rein>Kontakt</span>
+      <h2>Reden wir.</h2>
+      <div class="fuss__aktion">
+        <a class="knopf knopf--dunkel fuss__cta" href="../index.html#kontakt">Gespräch buchen <i aria-hidden="true">→</i></a>
+        <a class="fuss__mail" href="mailto:hallo@klartext-digital.ch">hallo@klartext-digital.ch</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="fuss__mitte">
+    <div class="fuss__adresse">
+      <a class="fuss__logo" href="../index.html" aria-label="Klartext Digital: zur Startseite"><img src="../marke/logo-fuss.svg" alt="klartext. digital" width="766" height="314" loading="lazy"></a>
+      <p class="fuss__ort">Lohagstrasse 15, 4133 Pratteln<br>
+        Schwerpunkt Region Basel und Aargau<br>
+        Mo bis Fr, 08:00 bis 20:00</p>
+    </div>
+    <nav class="fuss__spalte fuss__spalte--leistungen" aria-label="Leistungen">
+      <p class="fuss__kopf">Leistungen</p>
+      <div class="fuss__liste"><a class="mlink" href="../marketing-abo/index.html"><span class="mlink__bg" aria-hidden="true"></span><span class="mlink__t">Marketing im Abo</span><span class="mlink__t mlink__t--neu" aria-hidden="true">Marketing im Abo</span></a><a class="mlink" href="../projektarbeit/index.html"><span class="mlink__bg" aria-hidden="true"></span><span class="mlink__t">Projektarbeit</span><span class="mlink__t mlink__t--neu" aria-hidden="true">Projektarbeit</span></a><a class="mlink" href="../leistungen/branding.html"><span class="mlink__bg" aria-hidden="true"></span><span class="mlink__t">Branding</span><span class="mlink__t mlink__t--neu" aria-hidden="true">Branding</span></a><a class="mlink" href="../leistungen/social-media.html"><span class="mlink__bg" aria-hidden="true"></span><span class="mlink__t">Social Media</span><span class="mlink__t mlink__t--neu" aria-hidden="true">Social Media</span></a><a class="mlink" href="../leistungen/websites.html"><span class="mlink__bg" aria-hidden="true"></span><span class="mlink__t">Websites</span><span class="mlink__t mlink__t--neu" aria-hidden="true">Websites</span></a><a class="mlink" href="../leistungen/performance.html"><span class="mlink__bg" aria-hidden="true"></span><span class="mlink__t">Performance Marketing</span><span class="mlink__t mlink__t--neu" aria-hidden="true">Performance Marketing</span></a><a class="mlink" href="../leistungen/email-marketing.html"><span class="mlink__bg" aria-hidden="true"></span><span class="mlink__t">E-Mail Marketing</span><span class="mlink__t mlink__t--neu" aria-hidden="true">E-Mail Marketing</span></a><a class="mlink" href="../seo/index.html"><span class="mlink__bg" aria-hidden="true"></span><span class="mlink__t">SEO</span><span class="mlink__t mlink__t--neu" aria-hidden="true">SEO</span></a></div>
+    </nav>
+    <nav class="fuss__spalte" aria-label="Seiten">
+      <p class="fuss__kopf">Seiten</p>
+      <a class="mlink" href="../arbeiten/index.html"><span class="mlink__bg" aria-hidden="true"></span><span class="mlink__t">Arbeiten</span><span class="mlink__t mlink__t--neu" aria-hidden="true">Arbeiten</span></a><a class="mlink" href="../ueber-uns.html"><span class="mlink__bg" aria-hidden="true"></span><span class="mlink__t">Über uns</span><span class="mlink__t mlink__t--neu" aria-hidden="true">Über uns</span></a><a class="mlink" href="../blog/index.html"><span class="mlink__bg" aria-hidden="true"></span><span class="mlink__t">Blog</span><span class="mlink__t mlink__t--neu" aria-hidden="true">Blog</span></a><a class="mlink" href="../index.html#preise"><span class="mlink__bg" aria-hidden="true"></span><span class="mlink__t">Preise</span><span class="mlink__t mlink__t--neu" aria-hidden="true">Preise</span></a><a class="mlink" href="../index.html#kontakt"><span class="mlink__bg" aria-hidden="true"></span><span class="mlink__t">Kontakt</span><span class="mlink__t mlink__t--neu" aria-hidden="true">Kontakt</span></a>
+    </nav>
+    <div class="fuss__folgen">
+      <p class="fuss__kopf">Folgen</p>
+      <div class="fuss__sozial">
+          <a href="https://www.instagram.com/klartextdigital/" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="5.4"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="fuss__recht">
+    <p>2026 Klartext Digital GmbH&nbsp;· <span class="untrennbar">UID CHE-210.244.987</span>&nbsp;· Alle Rechte vorbehalten</p>
+    <nav>
+      <a href="../recht/impressum.html">Impressum</a>
+      <a href="../recht/datenschutz.html">Datenschutz</a>
+    </nav>
+    <div class="kd-credit"><a href="https://klartext-digital.ch" aria-label="Website von Klartext Digital GmbH"><span>Website von</span><img src="../marke/kd-logo-schwarz.svg" alt="Klartext Digital" width="115" height="22" loading="lazy"></a></div>
+  </div>
+
+  <!-- Riesige Wortmarke als Grafik, unten angeschnitten -->
+  <div class="fuss__wortmarke" aria-hidden="true"><img src="../marke/wortmarke-negativ.svg" alt="" width="4105" height="859"></div>
+</footer>
+
+<div class="demo">Entwurf · Texte, Namen und Zahlen sind Platzhalter</div>
+
+<script src="../js/lenis.min.js"></script>
+<script src="../js/gsap.min.js"></script>
+<script src="../js/ScrollTrigger.min.js"></script>
+<script src="../lader.js"></script>
+<script src="../bewegung.js"></script>
+<script src="../reels.js"></script>
+<script src="../zeiger.js"></script>
+</body>
+</html>
