@@ -7067,8 +7067,8 @@ main .blog .blog__seite > .bzeile:nth-of-type(n+5){display:none!important}
 
 /* Aufzaehlungs-Ziffern ueberall im Stil der Leistungsliste (01 Marke ...):
    Inter 800, Amber, eng gesetzt (Auftraggeber 01.12.2026). */
-main .werke .werk__nr,main .werk__nr{display:block!important;font-size:clamp(22px,1.9vw,32px)!important;font-weight:800!important;
-  letter-spacing:-.05em!important;line-height:.9!important;color:var(--violett)!important;font-variant-numeric:tabular-nums}
+/* Projektkarten ohne Nummern (Auftraggeber, mehrfach): .werk__nr bleibt ausgeblendet. */
+main .werk__nr{display:none!important}
 .ndd__nr{font-size:inherit!important;font-weight:800!important;letter-spacing:-.05em;color:var(--violett)!important;
   width:auto!important;min-width:1.45em;font-variant-numeric:tabular-nums}
 .ndd__liste a:hover .ndd__nr{color:currentColor!important}
