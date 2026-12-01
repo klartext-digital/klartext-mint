@@ -31,7 +31,7 @@
 </style>
 <title>Gedanken zu Marke und Marketing | Klartext Digital</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%230F4C55'/></svg>">
-<link rel="stylesheet" href="../stil.css?v=0430e738">
+<link rel="stylesheet" href="../stil.css?v=a85ef6ac">
 <script>/* Der Ladeschirm laeuft beim ersten Aufruf und danach jeden zehnten.
    Bei jedem Klick auf einen Link waere er kein Auftritt mehr, sondern
    eine Bremse. Ohne Speicher (privates Fenster) entscheidet der
@@ -149,8 +149,10 @@ setTimeout(function(){document.documentElement.classList.remove("laedt")},8000)}
   </section>
 
   <section class="uebersicht bk-flaeche">
+    <!-- Themenfilter: Knoepfe erzeugt der Build aus den Themen der Karten. -->
+    <div class="bk-filter" role="group" aria-label="Beiträge nach Thema filtern"><button class="mlink bk-filter__k" type="button" data-filter="alle" aria-pressed="true"><span class="mlink__bg" aria-hidden="true"></span><span class="mlink__t">Alle</span><span class="mlink__t mlink__t--neu" aria-hidden="true">Alle</span></button><button class="mlink bk-filter__k" type="button" data-filter="Website" aria-pressed="false"><span class="mlink__bg" aria-hidden="true"></span><span class="mlink__t">Website</span><span class="mlink__t mlink__t--neu" aria-hidden="true">Website</span></button><button class="mlink bk-filter__k" type="button" data-filter="SEO" aria-pressed="false"><span class="mlink__bg" aria-hidden="true"></span><span class="mlink__t">SEO</span><span class="mlink__t mlink__t--neu" aria-hidden="true">SEO</span></button><button class="mlink bk-filter__k" type="button" data-filter="Branding" aria-pressed="false"><span class="mlink__bg" aria-hidden="true"></span><span class="mlink__t">Branding</span><span class="mlink__t mlink__t--neu" aria-hidden="true">Branding</span></button><button class="mlink bk-filter__k" type="button" data-filter="Social Media" aria-pressed="false"><span class="mlink__bg" aria-hidden="true"></span><span class="mlink__t">Social Media</span><span class="mlink__t mlink__t--neu" aria-hidden="true">Social Media</span></button><button class="mlink bk-filter__k" type="button" data-filter="Budget" aria-pressed="false"><span class="mlink__bg" aria-hidden="true"></span><span class="mlink__t">Budget</span><span class="mlink__t mlink__t--neu" aria-hidden="true">Budget</span></button><button class="mlink bk-filter__k" type="button" data-filter="E-Mail" aria-pressed="false"><span class="mlink__bg" aria-hidden="true"></span><span class="mlink__t">E-Mail</span><span class="mlink__t mlink__t--neu" aria-hidden="true">E-Mail</span></button><button class="mlink bk-filter__k" type="button" data-filter="KI" aria-pressed="false"><span class="mlink__bg" aria-hidden="true"></span><span class="mlink__t">KI</span><span class="mlink__t mlink__t--neu" aria-hidden="true">KI</span></button><button class="mlink bk-filter__k" type="button" data-filter="Werbung" aria-pressed="false"><span class="mlink__bg" aria-hidden="true"></span><span class="mlink__t">Werbung</span><span class="mlink__t mlink__t--neu" aria-hidden="true">Werbung</span></button></div>
     <div class="lesegitter bk-raster">
-      <a class="lese bk bk--breit" href="seo-fuer-kmu/" data-rein>
+      <a class="lese bk bk--breit" href="seo-fuer-kmu/" data-thema="SEO" data-rein>
         <div class="bk__bild"><img src="../bilder/wd-technik.jpg" alt="" loading="lazy" width="1920" height="1072" decoding="async" srcset="../bilder/wd-technik-480.webp 480w, ../bilder/wd-technik-626.webp 626w, ../bilder/wd-technik-1200.webp 1200w, ../bilder/wd-technik-1920.webp 1920w" sizes="(max-width: 900px) 100vw, 30vw"></div>
         <div class="bk__text">
           <p class="bk__datum"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3.5v3M16 3.5v3"/></svg><span>26. Nov 2026</span></p>
@@ -159,7 +161,7 @@ setTimeout(function(){document.documentElement.classList.remove("laedt")},8000)}
           <p class="bk__pillen"><span>SEO</span><span>12 Min Lesezeit</span></p>
         </div>
       </a>
-      <a class="lese bk" href="lokale-seo/" data-rein>
+      <a class="lese bk" href="lokale-seo/" data-thema="SEO" data-rein>
         <div class="bk__bild"><img src="../bilder/pf-google.jpg" alt="" loading="lazy" width="1920" height="1072" decoding="async" srcset="../bilder/pf-google-480.webp 480w, ../bilder/pf-google-626.webp 626w, ../bilder/pf-google-1200.webp 1200w, ../bilder/pf-google-1920.webp 1920w" sizes="(max-width: 900px) 100vw, 30vw"></div>
         <div class="bk__text">
           <p class="bk__datum"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3.5v3M16 3.5v3"/></svg><span>17. Nov 2026</span></p>
@@ -168,7 +170,7 @@ setTimeout(function(){document.documentElement.classList.remove("laedt")},8000)}
           <p class="bk__pillen"><span>SEO</span><span>9 Min Lesezeit</span></p>
         </div>
       </a>
-      <a class="lese bk" href="ki-im-marketing/" data-rein>
+      <a class="lese bk" href="ki-im-marketing/" data-thema="KI" data-rein>
         <div class="bk__bild"><img src="../bilder/wd-konzept.jpg" alt="" loading="lazy" width="1920" height="1072" decoding="async" srcset="../bilder/wd-konzept-480.webp 480w, ../bilder/wd-konzept-626.webp 626w, ../bilder/wd-konzept-1200.webp 1200w, ../bilder/wd-konzept-1920.webp 1920w" sizes="(max-width: 900px) 100vw, 30vw"></div>
         <div class="bk__text">
           <p class="bk__datum"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3.5v3M16 3.5v3"/></svg><span>3. Nov 2026</span></p>
@@ -177,7 +179,7 @@ setTimeout(function(){document.documentElement.classList.remove("laedt")},8000)}
           <p class="bk__pillen"><span>KI</span><span>9 Min Lesezeit</span></p>
         </div>
       </a>
-      <a class="lese bk" href="newsletter-kmu/" data-rein>
+      <a class="lese bk" href="newsletter-kmu/" data-thema="E-Mail" data-rein>
         <div class="bk__bild"><img src="../bilder/em-newsletter.jpg" alt="" loading="lazy" width="1920" height="1072" decoding="async" srcset="../bilder/em-newsletter-480.webp 480w, ../bilder/em-newsletter-626.webp 626w, ../bilder/em-newsletter-1200.webp 1200w, ../bilder/em-newsletter-1920.webp 1920w" sizes="(max-width: 900px) 100vw, 44vw"></div>
         <div class="bk__text">
           <p class="bk__datum"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3.5v3M16 3.5v3"/></svg><span>20. Okt 2026</span></p>
@@ -186,7 +188,7 @@ setTimeout(function(){document.documentElement.classList.remove("laedt")},8000)}
           <p class="bk__pillen"><span>E-Mail</span><span>9 Min Lesezeit</span></p>
         </div>
       </a>
-      <a class="lese bk" href="rhythmus-statt-kampagne/" data-rein>
+      <a class="lese bk" href="rhythmus-statt-kampagne/" data-thema="Social Media" data-rein>
         <div class="bk__bild"><img src="../bilder/sm-plan.jpg" alt="" loading="lazy" width="1920" height="1072" decoding="async" srcset="../bilder/sm-plan-480.webp 480w, ../bilder/sm-plan-626.webp 626w, ../bilder/sm-plan-1200.webp 1200w, ../bilder/sm-plan-1920.webp 1920w" sizes="(max-width: 900px) 100vw, 30vw"></div>
         <div class="bk__text">
           <p class="bk__datum"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3.5v3M16 3.5v3"/></svg><span>6. Okt 2026</span></p>
@@ -195,7 +197,7 @@ setTimeout(function(){document.documentElement.classList.remove("laedt")},8000)}
           <p class="bk__pillen"><span>Social Media</span><span>9 Min Lesezeit</span></p>
         </div>
       </a>
-      <a class="lese bk" href="website-die-arbeitet/" data-rein>
+      <a class="lese bk" href="website-die-arbeitet/" data-thema="Website" data-rein>
         <div class="bk__bild"><img src="../bilder/pf-tracking.jpg" alt="" loading="lazy" width="1920" height="1072" decoding="async" srcset="../bilder/pf-tracking-480.webp 480w, ../bilder/pf-tracking-626.webp 626w, ../bilder/pf-tracking-1200.webp 1200w, ../bilder/pf-tracking-1920.webp 1920w" sizes="(max-width: 900px) 100vw, 30vw"></div>
         <div class="bk__text">
           <p class="bk__datum"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3.5v3M16 3.5v3"/></svg><span>22. Sep 2026</span></p>
@@ -204,7 +206,7 @@ setTimeout(function(){document.documentElement.classList.remove("laedt")},8000)}
           <p class="bk__pillen"><span>Website</span><span>9 Min Lesezeit</span></p>
         </div>
       </a>
-      <a class="lese bk" href="vorne-bleiben/" data-rein>
+      <a class="lese bk" href="vorne-bleiben/" data-thema="SEO" data-rein>
         <div class="bk__bild"><img src="../bilder/wd-pflege.jpg" alt="" loading="lazy" width="1920" height="1072" decoding="async" srcset="../bilder/wd-pflege-480.webp 480w, ../bilder/wd-pflege-626.webp 626w, ../bilder/wd-pflege-1200.webp 1200w, ../bilder/wd-pflege-1920.webp 1920w" sizes="(max-width: 900px) 100vw, 30vw"></div>
         <div class="bk__text">
           <p class="bk__datum"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3.5v3M16 3.5v3"/></svg><span>8. Sep 2026</span></p>
@@ -213,7 +215,7 @@ setTimeout(function(){document.documentElement.classList.remove("laedt")},8000)}
           <p class="bk__pillen"><span>SEO</span><span>9 Min Lesezeit</span></p>
         </div>
       </a>
-      <a class="lese bk" href="in-chatgpt-gefunden-werden/" data-rein>
+      <a class="lese bk" href="in-chatgpt-gefunden-werden/" data-thema="SEO" data-rein>
         <div class="bk__bild"><img src="../bilder/dienst-6.jpg" alt="" loading="lazy" width="1200" height="671" decoding="async" srcset="../bilder/dienst-6-480.webp 480w, ../bilder/dienst-6-626.webp 626w, ../bilder/dienst-6-1200.webp 1200w" sizes="(max-width: 700px) 100vw, 50vw"></div>
         <div class="bk__text">
           <p class="bk__datum"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3.5v3M16 3.5v3"/></svg><span>18. Aug 2026</span></p>
@@ -222,7 +224,7 @@ setTimeout(function(){document.documentElement.classList.remove("laedt")},8000)}
           <p class="bk__pillen"><span>SEO</span><span>6 Min Lesezeit</span></p>
         </div>
       </a>
-      <a class="lese bk" href="google-unternehmensprofil/" data-rein>
+      <a class="lese bk" href="google-unternehmensprofil/" data-thema="SEO" data-rein>
         <div class="bk__bild"><img src="../bilder/gbp-profil.jpg" alt="" loading="lazy" width="1200" height="671" decoding="async" srcset="../bilder/gbp-profil-480.webp 480w, ../bilder/gbp-profil-626.webp 626w, ../bilder/gbp-profil-1200.webp 1200w" sizes="(max-width: 900px) 100vw, 30vw"></div>
         <div class="bk__text">
           <p class="bk__datum"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3.5v3M16 3.5v3"/></svg><span>4. Aug 2026</span></p>
@@ -231,7 +233,7 @@ setTimeout(function(){document.documentElement.classList.remove("laedt")},8000)}
           <p class="bk__pillen"><span>SEO</span><span>5 Min Lesezeit</span></p>
         </div>
       </a>
-      <a class="lese bk" href="wettbewerb-gewinnen/" data-rein>
+      <a class="lese bk" href="wettbewerb-gewinnen/" data-thema="Branding" data-rein>
         <div class="bk__bild"><img src="../bilder/br-position.jpg" alt="" loading="lazy" width="1920" height="1072" decoding="async" srcset="../bilder/br-position-480.webp 480w, ../bilder/br-position-626.webp 626w, ../bilder/br-position-1200.webp 1200w, ../bilder/br-position-1920.webp 1920w" sizes="(max-width: 900px) 100vw, 30vw"></div>
         <div class="bk__text">
           <p class="bk__datum"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3.5v3M16 3.5v3"/></svg><span>21. Jul 2026</span></p>
@@ -240,7 +242,7 @@ setTimeout(function(){document.documentElement.classList.remove("laedt")},8000)}
           <p class="bk__pillen"><span>Branding</span><span>9 Min Lesezeit</span></p>
         </div>
       </a>
-      <a class="lese bk" href="marke-am-anfang/" data-rein>
+      <a class="lese bk" href="marke-am-anfang/" data-thema="Branding" data-rein>
         <div class="bk__bild"><img src="../bilder/br-marke.jpg" alt="" loading="lazy" width="1920" height="1072" decoding="async" srcset="../bilder/br-marke-480.webp 480w, ../bilder/br-marke-626.webp 626w, ../bilder/br-marke-1200.webp 1200w, ../bilder/br-marke-1920.webp 1920w" sizes="(max-width: 900px) 100vw, 30vw"></div>
         <div class="bk__text">
           <p class="bk__datum"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3.5v3M16 3.5v3"/></svg><span>7. Jul 2026</span></p>
@@ -249,7 +251,7 @@ setTimeout(function(){document.documentElement.classList.remove("laedt")},8000)}
           <p class="bk__pillen"><span>Branding</span><span>9 Min Lesezeit</span></p>
         </div>
       </a>
-      <a class="lese bk" href="kluge-marken-wachsen/" data-rein>
+      <a class="lese bk" href="kluge-marken-wachsen/" data-thema="Branding" data-rein>
         <div class="bk__bild"><img src="../bilder/br-guide.jpg" alt="" loading="lazy" width="1920" height="1072" decoding="async" srcset="../bilder/br-guide-480.webp 480w, ../bilder/br-guide-626.webp 626w, ../bilder/br-guide-1200.webp 1200w, ../bilder/br-guide-1920.webp 1920w" sizes="(max-width: 900px) 100vw, 30vw"></div>
         <div class="bk__text">
           <p class="bk__datum"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3.5v3M16 3.5v3"/></svg><span>16. Jun 2026</span></p>
@@ -258,7 +260,7 @@ setTimeout(function(){document.documentElement.classList.remove("laedt")},8000)}
           <p class="bk__pillen"><span>Branding</span><span>8 Min Lesezeit</span></p>
         </div>
       </a>
-      <a class="lese bk" href="unternehmenswebsite-leitfaden/" data-rein>
+      <a class="lese bk" href="unternehmenswebsite-leitfaden/" data-thema="Website" data-rein>
         <div class="bk__bild"><img src="../bilder/dienst-5.jpg" alt="" loading="lazy" width="1200" height="671" decoding="async" srcset="../bilder/dienst-5-480.webp 480w, ../bilder/dienst-5-626.webp 626w, ../bilder/dienst-5-1200.webp 1200w" sizes="(max-width: 700px) 100vw, 50vw"></div>
         <div class="bk__text">
           <p class="bk__datum"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3.5v3M16 3.5v3"/></svg><span>2. Jun 2026</span></p>
@@ -267,7 +269,7 @@ setTimeout(function(){document.documentElement.classList.remove("laedt")},8000)}
           <p class="bk__pillen"><span>Website</span><span>8 Min Lesezeit</span></p>
         </div>
       </a>
-      <a class="lese bk" href="branding-kosten/" data-rein>
+      <a class="lese bk" href="branding-kosten/" data-thema="Branding" data-rein>
         <div class="bk__bild"><img src="../bilder/dienst-1.jpg" alt="" loading="lazy" width="1200" height="671" decoding="async" srcset="../bilder/dienst-1-480.webp 480w, ../bilder/dienst-1-626.webp 626w, ../bilder/dienst-1-1200.webp 1200w" sizes="(max-width: 700px) 100vw, 50vw"></div>
         <div class="bk__text">
           <p class="bk__datum"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3.5v3M16 3.5v3"/></svg><span>19. Mai 2026</span></p>
@@ -276,7 +278,7 @@ setTimeout(function(){document.documentElement.classList.remove("laedt")},8000)}
           <p class="bk__pillen"><span>Branding</span><span>5 Min Lesezeit</span></p>
         </div>
       </a>
-      <a class="lese bk" href="google-ads-budget/" data-rein>
+      <a class="lese bk" href="google-ads-budget/" data-thema="Werbung" data-rein>
         <div class="bk__bild"><img src="../bilder/dienst-4.jpg" alt="" loading="lazy" width="1200" height="671" decoding="async" srcset="../bilder/dienst-4-480.webp 480w, ../bilder/dienst-4-626.webp 626w, ../bilder/dienst-4-1200.webp 1200w" sizes="(max-width: 700px) 100vw, 50vw"></div>
         <div class="bk__text">
           <p class="bk__datum"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3.5v3M16 3.5v3"/></svg><span>5. Mai 2026</span></p>
@@ -285,7 +287,7 @@ setTimeout(function(){document.documentElement.classList.remove("laedt")},8000)}
           <p class="bk__pillen"><span>Werbung</span><span>4 Min Lesezeit</span></p>
         </div>
       </a>
-      <a class="lese bk" href="marketingbudget-kmu/" data-rein>
+      <a class="lese bk" href="marketingbudget-kmu/" data-thema="Budget" data-rein>
         <div class="bk__bild"><img src="../bilder/dienst-4.jpg" alt="" loading="lazy" width="1200" height="671" decoding="async" srcset="../bilder/dienst-4-480.webp 480w, ../bilder/dienst-4-626.webp 626w, ../bilder/dienst-4-1200.webp 1200w" sizes="(max-width: 700px) 100vw, 50vw"></div>
         <div class="bk__text">
           <p class="bk__datum"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3.5v3M16 3.5v3"/></svg><span>21. Apr 2026</span></p>
@@ -294,7 +296,7 @@ setTimeout(function(){document.documentElement.classList.remove("laedt")},8000)}
           <p class="bk__pillen"><span>Budget</span><span>5 Min Lesezeit</span></p>
         </div>
       </a>
-      <a class="lese bk" href="social-media-kosten/" data-rein>
+      <a class="lese bk" href="social-media-kosten/" data-thema="Social Media" data-rein>
         <div class="bk__bild"><img src="../bilder/dienst-2.jpg" alt="" loading="lazy" width="1200" height="671" decoding="async" srcset="../bilder/dienst-2-480.webp 480w, ../bilder/dienst-2-626.webp 626w, ../bilder/dienst-2-1200.webp 1200w" sizes="(max-width: 700px) 100vw, 50vw"></div>
         <div class="bk__text">
           <p class="bk__datum"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3.5v3M16 3.5v3"/></svg><span>7. Apr 2026</span></p>
@@ -303,7 +305,7 @@ setTimeout(function(){document.documentElement.classList.remove("laedt")},8000)}
           <p class="bk__pillen"><span>Social Media</span><span>6 Min Lesezeit</span></p>
         </div>
       </a>
-      <a class="lese bk" href="website-erstellen-lassen/" data-rein>
+      <a class="lese bk" href="website-erstellen-lassen/" data-thema="Website" data-rein>
         <div class="bk__bild"><img src="../bilder/dienst-3.jpg" alt="" loading="lazy" width="1200" height="671" decoding="async" srcset="../bilder/dienst-3-480.webp 480w, ../bilder/dienst-3-626.webp 626w, ../bilder/dienst-3-1200.webp 1200w" sizes="(max-width: 700px) 100vw, 50vw"></div>
         <div class="bk__text">
           <p class="bk__datum"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3.5v3M16 3.5v3"/></svg><span>18. Mär 2026</span></p>
@@ -312,7 +314,7 @@ setTimeout(function(){document.documentElement.classList.remove("laedt")},8000)}
           <p class="bk__pillen"><span>Website</span><span>3 Min Lesezeit</span></p>
         </div>
       </a>
-      <a class="lese bk" href="website-kosten-schweiz/" data-rein>
+      <a class="lese bk" href="website-kosten-schweiz/" data-thema="Website" data-rein>
         <div class="bk__bild"><img src="../bilder/dienst-3.jpg" alt="" loading="lazy" width="1200" height="671" decoding="async" srcset="../bilder/dienst-3-480.webp 480w, ../bilder/dienst-3-626.webp 626w, ../bilder/dienst-3-1200.webp 1200w" sizes="(max-width: 700px) 100vw, 50vw"></div>
         <div class="bk__text">
           <p class="bk__datum"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3.5v3M16 3.5v3"/></svg><span>4. Mär 2026</span></p>
@@ -321,7 +323,7 @@ setTimeout(function(){document.documentElement.classList.remove("laedt")},8000)}
           <p class="bk__pillen"><span>Website</span><span>5 Min Lesezeit</span></p>
         </div>
       </a>
-      <a class="lese bk" href="website-pflege-checkliste/" data-rein>
+      <a class="lese bk" href="website-pflege-checkliste/" data-thema="Website" data-rein>
         <div class="bk__bild"><img src="../bilder/dienst-3.jpg" alt="" loading="lazy" width="1200" height="671" decoding="async" srcset="../bilder/dienst-3-480.webp 480w, ../bilder/dienst-3-626.webp 626w, ../bilder/dienst-3-1200.webp 1200w" sizes="(max-width: 700px) 100vw, 50vw"></div>
         <div class="bk__text">
           <p class="bk__datum"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3.5v3M16 3.5v3"/></svg><span>17. Feb 2026</span></p>
@@ -330,7 +332,7 @@ setTimeout(function(){document.documentElement.classList.remove("laedt")},8000)}
           <p class="bk__pillen"><span>Website</span><span>4 Min Lesezeit</span></p>
         </div>
       </a>
-      <a class="lese bk" href="website-relaunch-checkliste/" data-rein>
+      <a class="lese bk" href="website-relaunch-checkliste/" data-thema="Website" data-rein>
         <div class="bk__bild"><img src="../bilder/dienst-3.jpg" alt="" loading="lazy" width="1200" height="671" decoding="async" srcset="../bilder/dienst-3-480.webp 480w, ../bilder/dienst-3-626.webp 626w, ../bilder/dienst-3-1200.webp 1200w" sizes="(max-width: 700px) 100vw, 50vw"></div>
         <div class="bk__text">
           <p class="bk__datum"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3.5v3M16 3.5v3"/></svg><span>3. Feb 2026</span></p>
@@ -347,8 +349,11 @@ setTimeout(function(){document.documentElement.classList.remove("laedt")},8000)}
       <div class="ruf__wort sk">
         <span class="chip chip--hell" data-rein>Kontakt</span>
         <h2><span>Neugierig?</span> <span class="ruf__akzent">Jetzt konkret.</span></h2>
-        <p class="ruf__text">Fünfzehn Minuten, ehrliche Einschätzung,
-          keine Verpflichtung.</p>
+        <ul class="ruf__punkte">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>15 Minuten,</b> kostenlos per Video oder Telefon.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Ist-Zustand und Ziele:</b> wir prüfen genau, wo ihr steht.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Klare Antwort:</b> was es braucht, was es kostet und ob wir die Richtigen sind.</span></li>
+        </ul>
         <a class="knopf knopf--akzent gross" href="../#kontakt">
           <span class="rolle"><span>Gespräch buchen</span><span aria-hidden="true">Gespräch buchen</span></span>
         </a>
@@ -411,5 +416,6 @@ setTimeout(function(){document.documentElement.classList.remove("laedt")},8000)}
 <script defer src="../lader.js?v=f5fb719b"></script>
 <script defer src="../bewegung.js?v=cc93a86b"></script>
 <script defer src="../zeiger.js?v=0dfb912e"></script>
+<script defer src="../blogfilter.js?v=0fffa878"></script>
 </body>
 </html>
