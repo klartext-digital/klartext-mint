@@ -1,5 +1,5 @@
 (function () {
-const reels = [].slice.call(document.querySelectorAll('.reel'));
+const reels = [].slice.call(document.querySelectorAll('.reel')).filter(function (r) { return r.querySelector('video'); });
 if (!reels.length) return;
 const sanft = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
 function stumm(r) {
