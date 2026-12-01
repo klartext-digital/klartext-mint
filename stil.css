@@ -6937,3 +6937,23 @@ main .reels__reihe--drei-voll .reel video{max-height:calc(100svh - 140px);object
 /* Alles an derselben Kante wie der Titel (Inhaltsbox der Sektion). */
 main .reels--fakten .kopfzeile,main .reels--fakten .fakten--reihe,main .reels__reihe.reels__reihe--drei-voll{
   width:100%!important;max-width:none!important;margin-left:0!important;margin-right:0!important;box-sizing:border-box}
+
+/* Mosaik (PLUe Selection, 01.12.2026): jedes Bild in seinem echten Format.
+   Links das Hochformat (2:3) ueber zwei Reihen, rechts oben das Querformat
+   (3:2), darunter zwei Quadrate. Spaltenverhaeltnis so gerechnet, dass die
+   Hoehen ohne Zuschnitt aufgehen: P = 0,78 x W. */
+main .galerie__raster.galerie__raster--mosaik{display:grid;grid-template-columns:512fr 318fr 318fr;
+  grid-template-rows:auto auto;gap:clamp(10px,1.1vw,16px)}
+main .galerie__raster--mosaik .galerie__bild{margin:0;overflow:hidden;border-radius:var(--r-gross)}
+main .galerie__raster--mosaik img{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:auto}
+main .galerie__raster--mosaik .mosaik__hoch{grid-column:1;grid-row:1 / span 2}
+main .galerie__raster--mosaik .mosaik__quer{grid-column:2 / span 2;grid-row:1;aspect-ratio:3 / 2}
+main .galerie__raster--mosaik .mosaik__quadrat{aspect-ratio:1}
+@media (max-width:700px){
+  main .galerie__raster.galerie__raster--mosaik{grid-template-columns:1fr 1fr}
+  main .galerie__raster--mosaik .mosaik__quer{grid-column:1 / -1;grid-row:auto}
+  main .galerie__raster--mosaik .mosaik__hoch{grid-column:1 / -1;grid-row:auto;aspect-ratio:2 / 3}
+}
+/* Aesthetics "Gedreht wird im Haus": Text so breit wie die Ueberschrift, groesser. */
+@media (min-width:900px){ main .mitfilm__wort{width:min-content;max-width:100%} main .mitfilm__wort h2{white-space:nowrap} }
+main .mitfilm__wort > p{max-width:none!important;width:100%;font-size:clamp(17px,1.5vw,24px)!important;line-height:1.5!important}
