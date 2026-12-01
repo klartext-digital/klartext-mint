@@ -7010,3 +7010,19 @@ main .bk[hidden]{display:none!important}
    auch wenn er mal zwei-, mal dreizeilig ist (01.12.2026). */
 .uu-punkt p{min-height:calc(3 * 1.3em)}
 @media (max-width:600px){ .uu-punkt p{min-height:0} }
+/* ══ EIN Knopf-Standard fuer die ganze Seite (Auftraggeber 01.12.2026) ══
+   Gemessen waren sieben Groessen von 50 bis 75 px (Erstgespraech, Preise,
+   Fuss, Leistungen hatten eigene Werte). Jetzt hat jeder Knopf im Inhalt und
+   im Fuss dieselbe Schrift und Hoehe. Nur der Kopfzeilen-Knopf bleibt eigen.
+   Neue Knoepfe nie mit eigener Groesse versehen, nur diese Tokens aendern. */
+:root{--knopf-fs:20px;--knopf-py:21px;--knopf-px:38px;--knopf-lh:1.25}
+@media (max-width:600px){:root{--knopf-fs:18px;--knopf-py:18px;--knopf-px:30px}}
+main .knopf,.fuss .knopf,main .knopf.gross,.fuss .knopf.gross,main .paket .knopf.gross,main .erst__karte .knopf{
+  font-size:var(--knopf-fs)!important;line-height:var(--knopf-lh)!important;
+  padding:6px var(--knopf-px)!important;box-sizing:border-box!important;height:auto!important;
+  min-height:calc(var(--knopf-fs) * var(--knopf-lh) + 2 * var(--knopf-py))!important;
+  max-width:100%;white-space:normal;text-align:center}
+@media (max-width:360px){:root{--knopf-fs:17px;--knopf-px:22px}}
+/* Langer Knopftext bricht um statt abgeschnitten zu werden (schmale Handys). */
+main .knopf .rolle,main .knopf .rolle > span,.fuss .knopf .rolle,.fuss .knopf .rolle > span{white-space:normal;text-wrap:balance}
+main .knopf .rolle{max-width:100%}
