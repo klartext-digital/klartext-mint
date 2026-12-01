@@ -6871,7 +6871,9 @@ main .erst--ohne-foto .erst__seite{display:none!important}
    der Titelspalte an ("Gedanken zu Marke" = rund 9,2 em breit). */
 main .blog .kopfzeile{container-type:inline-size}
 main .blog .kopfzeile h2 > span{display:block;white-space:nowrap}
-@media (min-width:821px){ main .blog .kopfzeile h2{font-size:min(84px,5vw,5.2cqw)!important} }
+/* Groesse wie alle Sektionstitel (5vw, max 84px); die erste Zeile darf in den
+   Spaltenabstand laufen, nie in den Text rechts (6cqw = Titelspalte + Abstand). */
+@media (min-width:821px){ main .blog .kopfzeile h2{font-size:min(84px,5vw,6cqw)!important} }
 @media (max-width:820px){ main .blog .kopfzeile h2{font-size:min(52px,10.5vw,10.6cqw)!important} }
 
 /* Projekt-Kontaktbox (01.12.2026): Titel zweitonig, rechts drei konkrete
