@@ -31,7 +31,7 @@
 </style>
 <title>Markus Amann: Branding | Klartext Digital</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%230F4C55'/></svg>">
-<link rel="stylesheet" href="../../stil.css?v=884684e6">
+<link rel="stylesheet" href="../../stil.css?v=7984fd00">
 <script>/* Der Ladeschirm laeuft beim ersten Aufruf und danach jeden zehnten.
    Bei jedem Klick auf einen Link waere er kein Auftritt mehr, sondern
    eine Bremse. Ohne Speicher (privates Fenster) entscheidet der
@@ -39,7 +39,7 @@
 (function(){var n=0,s=null;try{s=localStorage}catch(e){try{s=sessionStorage}catch(e2){}}
 if(s){try{n=parseInt(s.getItem("kt-lader"),10)||0;s.setItem("kt-lader",String((n+1)%1000))}catch(e){}}
 else if(document.referrer&&document.referrer.indexOf(location.origin)===0){return}
-if(n%10)return;document.documentElement.className+=" laedt";
+if(n%10||location.hash)return;document.documentElement.className+=" laedt";
 setTimeout(function(){document.documentElement.classList.remove("laedt")},8000)})();
 (function(){var b=new URLSearchParams(location.search).get("breite");if(b)document.documentElement.style.setProperty("--maxw",parseInt(b,10)+"px")})()</script>
 
@@ -150,33 +150,52 @@ setTimeout(function(){document.documentElement.classList.remove("laedt")},8000)}
     </div>
   </section>
 
-  <!-- ══ Ueberblick (01.12.2026: Ausstellung statt Anleitung) ══ -->
+  <!-- ══ Ueberblick (01.12.2026 abends: Text und Bild nebeneinander, kompakt) ══ -->
   <section class="fallblick">
     <p class="fallblick__marke" data-rein>Überblick</p>
-    <p class="fallblick__text" data-rein><span>Eine Marke für die Philosophische Praxis von Markus Amann.</span> Zwei Richtungen, beide bis zur fertigen Anwendung gestaltet.</p>
+    <p class="fallblick__text" data-rein><span>Mag. Markus Amann arbeitet als Philosophischer Praktiker,</span> Supervisor und Coach, mit Praxen in St. Pölten und Wien. Seine Arbeit lässt sich schwer in ein Bild fassen: keine Therapie, keine Beratungsfirma, sondern Gespräche, die Gedanken ordnen. Wir haben zwei Markenrichtungen entwickelt, beide bis zur fertigen Anwendung.</p>
   </section>
 
-  <section class="galerie">
-    <div class="kopfzeile sk">
-      <div>
-        <span class="chip" data-rein>Richtung 1</span>
-        <h2 data-rein-zeilen><span>Vom Chaos zur Klarheit.</span></h2>
-      </div>
+  <section class="bildwort" data-rein>
+    <div class="mitfilm__wort">
+      <span class="chip">Richtung 1</span>
+      <h2>Vom Chaos zur Klarheit.</h2>
+      <p>Die Initialen M und A werden zu zwei Gipfeln. Das Monogramm reduziert Komplexität auf das Wesentliche: So wie philosophische Arbeit Gedanken ordnet, bringt das Zeichen Struktur und Richtung.</p>
+      <ul class="bildwort__punkte">
+        <li><b>Entwicklung</b><span>Ein Weg, zwei Gipfel für den persönlichen Entwicklungsprozess.</span></li>
+        <li><b>Ausrichtung</b><span>Neue Perspektiven und Orientierung.</span></li>
+      </ul>
     </div>
-    <div class="galerie__raster">
-      <figure class="galerie__bild galerie__bild--breit" data-rein><img src="../../bilder/fall-amann-zeigen-1.jpg" alt="Praxisschild, Visitenkarten und Tasche mit dem Monogramm" sizes="(max-width: 1600px) 100vw, 1520px" loading="lazy" width="1600" height="636" decoding="async" srcset="../../bilder/fall-amann-zeigen-1-480.webp 480w, ../../bilder/fall-amann-zeigen-1-900.webp 900w, ../../bilder/fall-amann-zeigen-1-1600.webp 1600w"></figure>
-    </div>
+    <figure class="bildwort__bild bildwort__bild--quer"><img src="../../bilder/fall-amann-zeigen-1.jpg" alt="Praxisschild, Visitenkarten und Tasche mit dem Monogramm M A" loading="lazy" width="1600" height="636" decoding="async" srcset="../../bilder/fall-amann-zeigen-1-480.webp 480w, ../../bilder/fall-amann-zeigen-1-900.webp 900w, ../../bilder/fall-amann-zeigen-1-1600.webp 1600w" sizes="(max-width: 700px) 100vw, 50vw"><figcaption><b>Anwendung</b><span>Praxisschild, Visitenkarten, Tasche</span></figcaption></figure>
   </section>
 
-  <section class="galerie">
-    <div class="kopfzeile sk">
-      <div>
-        <span class="chip" data-rein>Richtung 2</span>
-        <h2 data-rein-zeilen><span>Der Mensch im Mittelpunkt.</span></h2>
-      </div>
+  <section class="bildwort bildwort--links" data-rein>
+    <div class="mitfilm__wort">
+      <span class="chip">Richtung 2</span>
+      <h2>Der Mensch im Mittelpunkt.</h2>
+      <p>Zwei Figuren im offenen Kreis. Die gegenüberliegenden Formen stehen für Austausch, Reflexion und neue Perspektiven, der offene Kreis lässt Raum für Entwicklung und Weiterdenken.</p>
+      <ul class="bildwort__punkte">
+        <li><b>Zuhören</b><span>Verstehen beginnt mit Zuhören.</span></li>
+        <li><b>Begegnung</b><span>Im Dialog entsteht eine neue Sicht auf sich selbst.</span></li>
+        <li><b>Dialog</b><span>Erkenntnis entsteht im Gespräch mit dem Gegenüber.</span></li>
+      </ul>
     </div>
-    <div class="galerie__raster">
-      <figure class="galerie__bild galerie__bild--breit" data-rein><img src="../../bilder/fall-amann-zeigen-2.jpg" alt="Praxisschild, Visitenkarten und Tasche mit dem zweiten Signet" sizes="(max-width: 1600px) 100vw, 1520px" loading="lazy" width="1600" height="636" decoding="async" srcset="../../bilder/fall-amann-zeigen-2-480.webp 480w, ../../bilder/fall-amann-zeigen-2-900.webp 900w, ../../bilder/fall-amann-zeigen-2-1600.webp 1600w"></figure>
+    <figure class="bildwort__bild bildwort__bild--quer"><img src="../../bilder/fall-amann-zeigen-2.jpg" alt="Praxisschild, Visitenkarten und Tasche mit dem Signet aus zwei Figuren" loading="lazy" width="1600" height="636" decoding="async" srcset="../../bilder/fall-amann-zeigen-2-480.webp 480w, ../../bilder/fall-amann-zeigen-2-900.webp 900w, ../../bilder/fall-amann-zeigen-2-1600.webp 1600w" sizes="(max-width: 700px) 100vw, 50vw"><figcaption><b>Anwendung</b><span>Dieselben Medien, andere Wirkung</span></figcaption></figure>
+  </section>
+
+  <section class="bildwort bildwort--vergleich" data-rein>
+    <div class="mitfilm__wort">
+      <span class="chip">Im Vergleich</span>
+      <h2>Zwei Zeichen, ein Eingang.</h2>
+      <p>Damit die Entscheidung an fertigen Beispielen fällt und nicht an Skizzen, stehen beide Richtungen auf denselben Medien: Praxisschild an der Tür, Visitenkarte und Tasche. Der Leitsatz bleibt gleich.</p>
+      <ul class="bildwort__punkte">
+        <li><b>Leitsatz</b><span>Zuhören. Denken. Weiterkommen.</span></li>
+        <li><b>Farbwelt</b><span>Tiefes Blau für Ruhe, warmes Orange für Bewegung.</span></li>
+      </ul>
+    </div>
+    <div class="bildwort__paar">
+      <figure class="bildwort__bild bildwort__bild--hoch"><img src="../../bilder/fall-amann-schild-1.jpg" alt="Praxisschild mit dem Monogramm an der Glastür" loading="lazy" width="467" height="636" decoding="async"><figcaption><b>Richtung 1</b><span>Monogramm</span></figcaption></figure>
+      <figure class="bildwort__bild bildwort__bild--hoch"><img src="../../bilder/fall-amann-schild-2.jpg" alt="Praxisschild mit dem Signet aus zwei Figuren an der Glastür" loading="lazy" width="468" height="636" decoding="async"><figcaption><b>Richtung 2</b><span>Signet</span></figcaption></figure>
     </div>
   </section>
 
