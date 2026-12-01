@@ -131,7 +131,7 @@ def blog_karten_html(beitraege):
   if b['datum']: zeichen,wann,pillen=kal,escape(b['datum']),[thema,f"{b['minuten']} Min Lesezeit"]
   else: zeichen,wann,pillen=uhr,f"{b['minuten']} Min Lesezeit",[thema,b['art']]
   teile.append(
-   f'\n      <a class="lese bk{breit}" href="{b["datei"]}" data-rein>'
+   f'\n      <a class="lese bk{breit}" href="{b["datei"]}" data-thema="{escape(thema)}" data-rein>'
    f'\n        <div class="bk__bild"><img src="../{b["bild"]}" alt="" loading="lazy"></div>'
    '\n        <div class="bk__text">'
    f'\n          <p class="bk__datum">{zeichen}<span>{wann}</span></p>'
@@ -370,6 +370,18 @@ for source,route in ROUTES.items():
   karten=blog_karten_html(blog_beitraege())
   assert karten.count('<a class="lese')>=1, 'Keine Blogbeitraege gelesen'
   s=s[:raster.start(2)]+karten+s[raster.end(2):]
+  # Themenfilter unter dem Titelbild (Auftraggeber 01.12.2026): ein Knopf je
+  # Thema, das mindestens eine Karte hat, sortiert nach Anzahl, vorne "Alle".
+  themen={}
+  for t in re.findall(r'data-thema="([^"]+)"',karten): themen[t]=themen.get(t,0)+1
+  reihe=sorted(themen,key=lambda t:(-themen[t],t))
+  def fk(wert,name,an):
+   return (f'<button class="mlink bk-filter__k" type="button" data-filter="{wert}" aria-pressed="{"true" if an else "false"}">'
+           f'<span class="mlink__bg" aria-hidden="true"></span><span class="mlink__t">{name}</span>'
+           f'<span class="mlink__t mlink__t--neu" aria-hidden="true">{name}</span></button>')
+  knoepfe=fk('alle','Alle',True)+''.join(fk(t,t,False) for t in reihe)
+  s,n=re.subn(r'(<div class="bk-filter"[^>]*>)(</div>)',lambda m:m.group(1)+knoepfe+m.group(2),s)
+  assert n==1, 'Themenfilter-Platzhalter in blog/index.html fehlt'
  # Defer external scripts in document order. They still run before DOMContentLoaded.
  s=re.sub(r'<script src="([^"]+)"',r'<script defer src="\1"',s)
  # Ladeschirm: bleibt aktiv — beim ersten Besuch und danach jeden zehnten Aufruf.

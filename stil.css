@@ -6992,3 +6992,17 @@ main .reels--quer .reel video{width:100%;height:auto!important;max-height:none!i
 main .reels--quer .reel--quer video{aspect-ratio:16 / 9}
 main .reels--quer .reel--quadrat video{aspect-ratio:1 / 1}
 @media (max-width:820px){ main .reels--quer .quer__reihe{grid-template-columns:minmax(0,1fr)} }
+/* Blog-Themenfilter unter dem Titelbild (01.12.2026). Weisse Pillen wie die
+   Karten, Hover = Menue-Hover (.mlink), gewaehltes Thema dauerhaft dunkel. */
+main .bk-filter{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 clamp(22px,2.4vw,36px)}
+main .bk-filter__k{font:inherit;font-size:clamp(15px,1.05vw,17px);font-weight:500;color:var(--tinte);
+  background:#FFFFFF;border:0;cursor:pointer;padding:10px 20px}
+main .bk-filter__k[aria-pressed="true"] .mlink__bg{transform:scale(1);opacity:1}
+main .bk-filter__k[aria-pressed="true"] .mlink__t{opacity:0;transform:scale(1.14)}
+main .bk-filter__k[aria-pressed="true"] .mlink__t--neu{opacity:1;transform:none}
+main .bk[hidden]{display:none!important}
+@media (max-width:760px){
+  main .bk-filter{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:calc(-1 * var(--pad));margin-right:calc(-1 * var(--pad));padding:0 var(--pad)}
+  main .bk-filter::-webkit-scrollbar{display:none}
+  main .bk-filter__k{flex:none}
+}
