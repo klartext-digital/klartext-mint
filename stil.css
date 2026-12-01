@@ -6954,6 +6954,6 @@ main .galerie__raster--mosaik .mosaik__quadrat{aspect-ratio:1}
   main .galerie__raster--mosaik .mosaik__quer{grid-column:1 / -1;grid-row:auto}
   main .galerie__raster--mosaik .mosaik__hoch{grid-column:1 / -1;grid-row:auto;aspect-ratio:2 / 3}
 }
-/* Aesthetics "Gedreht wird im Haus": Text so breit wie die Ueberschrift, groesser. */
+/* Aesthetics "Gedreht wird im Haus": Text so breit wie die Ueberschrift, Schrift im Standard. */
 @media (min-width:900px){ main .mitfilm__wort{width:min-content;max-width:100%} main .mitfilm__wort h2{white-space:nowrap} }
-main .mitfilm__wort > p{max-width:none!important;width:100%;font-size:clamp(17px,1.5vw,24px)!important;line-height:1.5!important}
+main .mitfilm__wort > p{max-width:none!important;width:100%}
