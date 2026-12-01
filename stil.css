@@ -6868,3 +6868,32 @@ main .blog .kopfzeile{container-type:inline-size}
 main .blog .kopfzeile h2 > span{display:block;white-space:nowrap}
 @media (min-width:821px){ main .blog .kopfzeile h2{font-size:min(84px,5vw,5.2cqw)!important} }
 @media (max-width:820px){ main .blog .kopfzeile h2{font-size:min(52px,10.5vw,10.6cqw)!important} }
+
+/* Projekt-Kontaktbox (01.12.2026): Titel zweitonig, rechts drei konkrete
+   Punkte mit Haken statt eines Einzeilers. */
+main .ruf__punkte{list-style:none;margin:0 0 clamp(26px,2.6vw,38px);padding:0;display:grid;gap:clamp(12px,1.1vw,16px);text-align:left}
+main .ruf__punkte li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px;align-items:start;
+  font-size:clamp(16px,1.15vw,19px);line-height:1.5;color:rgb(247 247 245 / .72)}
+main .ruf__punkte li b{color:var(--creme);font-weight:700}
+main .ruf__punkte svg{width:28px;height:28px;padding:6px;border-radius:50%;background:var(--violett);
+  fill:none;stroke:var(--tinte);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;margin-top:-1px}
+main .ruf__karte--knapp .ruf__akzent{color:var(--violett)}
+/* Letzter dunkler Block vor dem Fuss laeuft randlos: sonst blitzt der
+   helle Seitengrund zwischen Block und orangem Fuss durch (01.12.2026). */
+main > .ruf:last-child,main > .vorhang:last-child > .ruf:last-child{margin-left:0!important;margin-right:0!important}
+/* Fakten als Kennzahlen mit Symbol (Fabio, Social Media). */
+main .fakten{list-style:none;margin:clamp(22px,2.2vw,34px) 0 0;padding:0;display:grid;gap:10px}
+main .fakten li{display:grid;grid-template-columns:auto auto minmax(0,1fr);align-items:center;gap:clamp(12px,1.2vw,18px);
+  background:#fff;border-radius:clamp(14px,1.2vw,20px);padding:clamp(14px,1.3vw,20px) clamp(16px,1.5vw,24px)}
+main .fakten__icon{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--violett)}
+main .fakten__icon svg{width:22px;height:22px;fill:none;stroke:var(--tinte);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+main .fakten__wert{font-family:var(--titel);font-weight:800;font-size:clamp(34px,3vw,48px);line-height:1;letter-spacing:-.04em;
+  font-variant-numeric:tabular-nums;min-width:2.6ch}
+main .fakten__wert i{font-style:normal;font-size:.5em;color:var(--violett);margin-left:.05em}
+main .fakten__text{font-size:clamp(14.5px,1vw,16px);line-height:1.35;color:color-mix(in srgb, var(--tinte) 70%, transparent)}
+main .ruf__wort.sk > .ruf__punkte{grid-column:2!important;grid-row:2!important;align-self:start;margin:0!important}
+main .ruf__karte--knapp .ruf__wort.sk h2 > span{display:block}
+@media (max-width:820px){main .ruf__wort.sk > .ruf__punkte{grid-column:1!important;grid-row:auto!important;margin:clamp(18px,4vw,24px) 0 6px!important}}
+main .fakten{grid-template-columns:auto auto minmax(0,1fr)}
+main .fakten li{grid-column:1 / -1;grid-template-columns:subgrid}
+main .fakten__wert{min-width:0}
