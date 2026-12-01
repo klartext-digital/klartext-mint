@@ -7006,3 +7006,7 @@ main .bk[hidden]{display:none!important}
   main .bk-filter::-webkit-scrollbar{display:none}
   main .bk-filter__k{flex:none}
 }
+/* Ueber uns, vier Punkte: Text beginnt in allen Karten auf derselben Linie,
+   auch wenn er mal zwei-, mal dreizeilig ist (01.12.2026). */
+.uu-punkt p{min-height:calc(3 * 1.3em)}
+@media (max-width:600px){ .uu-punkt p{min-height:0} }
