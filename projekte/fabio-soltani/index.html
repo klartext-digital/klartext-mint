@@ -31,7 +31,7 @@
 </style>
 <title>Fabio Soltani Interieur: Website | Klartext Digital</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%230F4C55'/></svg>">
-<link rel="stylesheet" href="../../stil.css?v=cd4eac33">
+<link rel="stylesheet" href="../../stil.css?v=0b36a6b2">
 <script>/* Der Ladeschirm laeuft beim ersten Aufruf und danach jeden zehnten.
    Bei jedem Klick auf einen Link waere er kein Auftritt mehr, sondern
    eine Bremse. Ohne Speicher (privates Fenster) entscheidet der
@@ -221,9 +221,16 @@ setTimeout(function(){document.documentElement.classList.remove("laedt")},8000)}
     <div class="reels__text">
       <div>
         <span class="chip" data-rein>Social Media</span>
-        <h2 data-rein-zeilen><span>Über 300 Leads in drei Monaten.</span></h2>
+        <h2 data-rein-zeilen><span>Mehr</span><span>Anfragen.</span></h2>
       </div>
-      <p class="fuehrung" data-rein>Social Media haben wir komplett übernommen. In den ersten drei Monaten kamen so über 300 Leads für die Polsterei zusammen.</p>
+      <ul class="fakten" data-rein>
+        <li><span class="fakten__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+          <b class="fakten__wert">300<i>+</i></b><span class="fakten__text">Leads für die Polsterei</span></li>
+        <li><span class="fakten__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+          <b class="fakten__wert">3</b><span class="fakten__text">Monate seit Start</span></li>
+        <li><span class="fakten__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14.01l-3-3"/></svg></span>
+          <b class="fakten__wert">100<i>%</i></b><span class="fakten__text">Social Media von uns übernommen</span></li>
+      </ul>
     </div>
       <figure class="reel">
           <video src="../../video/fs-reel-arten.mp4" poster="../../video/fs-reel-arten-poster.jpg"
@@ -286,9 +293,12 @@ setTimeout(function(){document.documentElement.classList.remove("laedt")},8000)}
     <div class="ruf__karte ruf__karte--knapp" data-rein>
       <div class="ruf__wort sk">
         <span class="chip chip--hell" data-rein>Kontakt</span>
-        <h2>Ähnliches vor der Brust?</h2>
-        <p class="ruf__text">Fünfzehn Minuten, ehrliche Einschätzung,
-          keine Verpflichtung.</p>
+        <h2><span>Euer Projekt</span> <span class="ruf__akzent">ist das nächste.</span></h2>
+        <ul class="ruf__punkte">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>15 Minuten,</b> kostenlos per Video oder Telefon.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Ist-Zustand und Ziele:</b> wir prüfen genau, wo ihr steht.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Klare Antwort:</b> was es braucht, was es kostet und ob wir die Richtigen sind.</span></li>
+        </ul>
         <a class="knopf knopf--akzent gross" href="../../#kontakt">
           <span class="rolle"><span>Gespräch buchen</span><span aria-hidden="true">Gespräch buchen</span></span>
         </a>
