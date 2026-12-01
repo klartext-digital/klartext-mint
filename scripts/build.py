@@ -496,7 +496,7 @@ for source,route in ROUTES.items():
  # Fliesstext: Trade Gothic Next Light/Regular aus dem Adobe-Fonts-Web-Projekt
  # "Klartext Website" (Kit ymt6jvd, Lizenz ueber des Auftraggebers Creative Cloud).
  head+='<link rel="preconnect" href="https://use.typekit.net" crossorigin>\n<link rel="stylesheet" href="https://use.typekit.net/ymt6jvd.css">\n'
- head+=f'<link rel="preload" href="{prefix}fonts/klartext-hand-11.woff2" as="font" type="font/woff2" crossorigin>\n'
+ head+=f'<link rel="preload" href="{prefix}fonts/klartext-hand-12.woff2" as="font" type="font/woff2" crossorigin>\n'
  # Hover wie in der Fusszeile, ueberall (Auftraggeber 22.11.2026): einzeln
  # stehende Textlinks bekommen den Pillen-Baustein (.mlink): dunkle Pille
  # poppt auf, Wort wechselt auf Creme. --fein haelt das Layout unveraendert

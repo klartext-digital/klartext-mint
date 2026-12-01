@@ -23,7 +23,7 @@
    Gehoert Klartext Digital, liegt darum auf dem eigenen Server. */
 @font-face{font-family:'Outfit';src:url(fonts/outfit.woff2) format('woff2');
   font-weight:100 900;font-style:normal;font-display:swap}
-@font-face{font-family:'Klartext Hand';src:url(fonts/klartext-hand-11.woff2) format('woff2');
+@font-face{font-family:'Klartext Hand';src:url(fonts/klartext-hand-12.woff2) format('woff2');
   font-weight:400 900;font-display:swap}
 
 :root{
@@ -7113,3 +7113,13 @@ main .blog .blog__seite > .bzeile:nth-of-type(n+6){display:none!important}
 /* Ablauf-Karten 01-04 kompakt: Nummer direkt ueber dem Titel, keine Leerflaeche
    (Auftraggeber 01.12.2026). */
 main .unter__ablauf .schritt{gap:clamp(14px,1.4vw,22px)!important;min-height:0!important;grid-template-rows:auto auto!important;align-content:start}
+
+/* Aufzaehlungs-Ziffern in Klartext Hand, Amber (Auftraggeber 01.12.2026,
+   Vorlage "1 2 3 4 0"). Gilt fuer Ablauf 01-04, Ueber-uns-Schritte,
+   Leistungsliste 01-06 und Leistungsmenue. Nur Ziffern, kein Pinselstrich. */
+main .schritt > b,main .uu-schritt__nr,.lz__nr,.ndd__nr{font-family:'Klartext Hand','Rock Salt',cursive!important;
+  font-weight:400!important;letter-spacing:.02em!important;color:var(--violett)!important;font-style:normal;font-variant-numeric:normal!important}
+main .unter__ablauf .schritt > b,main .uu-schritt__nr{font-size:clamp(44px,3.8vw,62px)!important;line-height:1!important}
+.lz__nr{font-size:clamp(34px,4.8vw,92px)!important;line-height:1!important}
+.ndd__nr{font-size:1.1em!important;min-width:1.8em}
+.ndd__liste a:hover .ndd__nr{color:currentColor!important}
