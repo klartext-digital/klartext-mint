@@ -7026,3 +7026,14 @@ main .knopf,.fuss .knopf,main .knopf.gross,.fuss .knopf.gross,main .paket .knopf
 /* Langer Knopftext bricht um statt abgeschnitten zu werden (schmale Handys). */
 main .knopf .rolle,main .knopf .rolle > span,.fuss .knopf .rolle,.fuss .knopf .rolle > span{white-space:normal;text-wrap:balance}
 main .knopf .rolle{max-width:100%}
+
+/* Blog Startseite: Kopf auf voller Breite wie der Blog-Block darunter
+   (Auftraggeber 01.12.2026: "mach doch volle breite dann hat alles platz").
+   Titel wieder in der normalen Sektionsgroesse, fester Abstand zum Text rechts. */
+main .blog .kopfzeile{width:var(--breite-schmal)!important;max-width:none!important;box-sizing:border-box;
+  margin-left:calc((100% - var(--breite-schmal)) / 2)!important;margin-right:calc((100% - var(--breite-schmal)) / 2)!important;
+  column-gap:clamp(40px,4vw,80px)!important}
+@media (min-width:1001px){ main .blog .kopfzeile{grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)!important} }
+@media (min-width:1001px){ main .blog .kopfzeile h2{font-size:min(84px,5.6vw,6.4cqw)!important} }
+main .blog .bzeile__titel{font-size:clamp(17px,1.3vw,22px)!important;line-height:1.3!important}
+main .blog .bzeile__meta{font-size:clamp(12.5px,.85vw,14px)!important}
