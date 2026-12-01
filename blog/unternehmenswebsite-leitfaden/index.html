@@ -41,7 +41,7 @@
 (function(){var n=0,s=null;try{s=localStorage}catch(e){try{s=sessionStorage}catch(e2){}}
 if(s){try{n=parseInt(s.getItem("kt-lader"),10)||0;s.setItem("kt-lader",String((n+1)%1000))}catch(e){}}
 else if(document.referrer&&document.referrer.indexOf(location.origin)===0){return}
-if(n%10)return;document.documentElement.className+=" laedt";
+if(n%10||location.hash)return;document.documentElement.className+=" laedt";
 setTimeout(function(){document.documentElement.classList.remove("laedt")},8000)})();
 (function(){var b=new URLSearchParams(location.search).get("breite");if(b)document.documentElement.style.setProperty("--maxw",parseInt(b,10)+"px")})()</script>
 

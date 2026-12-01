@@ -382,6 +382,17 @@ for source,route in ROUTES.items():
   knoepfe=fk('alle','Alle',True)+''.join(fk(t,t,False) for t in reihe)
   s,n=re.subn(r'(<div class="bk-filter"[^>]*>)(</div>)',lambda m:m.group(1)+knoepfe+m.group(2),s)
   assert n==1, 'Themenfilter-Platzhalter in blog/index.html fehlt'
+ # Startseite: Blogzeilen rechts tragen Datum und Lesezeit aus den Beitraegen
+ # (Auftraggeber 01.12.2026). Thema bleibt aus dem HTML stehen.
+ if 'class="bzeile"' in s:
+  _bb={b['stamm']:b for b in blog_beitraege()}
+  def _bz(m):
+   b=_bb.get(m.group(2))
+   if not b: return m.group(0)
+   thema=m.group(4)
+   zus=(f'<i aria-hidden="true">·</i>{escape(b["datum"])}' if b['datum'] else '')+f'<i aria-hidden="true">·</i>{b["minuten"]} Min.'
+   return m.group(1)+m.group(3)+thema+zus+'</span>'
+  s=re.sub(r'(<a class="bzeile" href="blog/([^/"]+)/"[\s\S]*?)(<span class="bzeile__meta">)([^<]*)<i[^>]*>·</i>[^<]*</span>',_bz,s)
  # Defer external scripts in document order. They still run before DOMContentLoaded.
  s=re.sub(r'<script src="([^"]+)"',r'<script defer src="\1"',s)
  # Ladeschirm: bleibt aktiv — beim ersten Besuch und danach jeden zehnten Aufruf.

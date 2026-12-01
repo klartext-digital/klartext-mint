@@ -7046,13 +7046,23 @@ main .blog .blog__gross .blog__wort{align-content:start!important;padding:clamp(
 main .blog .blog__gross .blog__lead{max-width:58ch}
 main .blog .blog__gross .blog__titel{max-width:24ch}
 /* Rechte Liste fuellt die Hoehe des Artikels links: Zeilen verteilen sich gleichmaessig. */
-/* Block passt in eine Bildschirmhoehe (Auftraggeber 01.12.2026): Foto flach,
-   rechts nur drei weitere Beitraege. */
-main .blog .blog__seite > .bzeile:nth-of-type(n+4){display:none!important}
+/* Blog-Block ohne Leerraum (Auftraggeber 01.12.2026): rechts vier Beitraege
+   dicht untereinander; links fuellt das Foto die Resthoehe, Text darunter
+   zweispaltig (Titel und Kurztext links, Knopf und Angaben rechts). */
+main .blog .blog__seite > .bzeile:nth-of-type(n+5){display:none!important}
 @media (min-width:1100px){
-  main .blog .blog__gross .blog__bild{aspect-ratio:auto!important;height:clamp(240px,30vh,360px)!important}
-  main .blog .blog__gross .blog__wort{padding-top:clamp(22px,2vw,34px)!important;padding-bottom:clamp(24px,2.2vw,36px)!important}
-  main .blog .blog__seite{display:flex;flex-direction:column;justify-content:space-between}
+  main .blog .blog__raster{align-items:stretch!important}
+  main .blog .blog__seite{display:block}
+  main .blog .blog__gross{display:flex!important;flex-direction:column}
+  main .blog .blog__gross .blog__bild{order:-1;flex:1 1 auto;aspect-ratio:auto!important;height:auto!important;min-height:220px!important}
+  main .blog .blog__gross .blog__wort{flex:0 0 auto;display:grid!important;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);
+    column-gap:clamp(24px,3vw,56px);align-items:end;justify-items:start;
+    padding:clamp(22px,2vw,34px) clamp(24px,2.6vw,44px) clamp(24px,2.2vw,36px)!important}
+  main .blog .blog__gross .blog__wort > *{grid-column:1}
+  main .blog .blog__gross .blog__wort > .blog__knoepfe{grid-column:2;grid-row:2 / span 2;align-self:end;margin-top:0}
+  main .blog .blog__gross .blog__wort > .blog__zeile{grid-column:2;grid-row:4;margin-top:14px}
+  main .blog .blog__gross .blog__wort > .blog__lead{grid-row:3}
+  main .blog .blog__gross .blog__titel{max-width:none}
 }
 
 /* Aufzaehlungs-Ziffern ueberall im Stil der Leistungsliste (01 Marke ...):
@@ -7062,3 +7072,44 @@ main .werke .werk__nr,main .werk__nr{display:block!important;font-size:clamp(22p
 .ndd__nr{font-size:inherit!important;font-weight:800!important;letter-spacing:-.05em;color:var(--violett)!important;
   width:auto!important;min-width:1.45em;font-variant-numeric:tabular-nums}
 .ndd__liste a:hover .ndd__nr{color:currentColor!important}
+
+/* Text und Bild nebeneinander (Markus Amann, 01.12.2026): Querbild oder
+   Hochformat-Paar neben dem Text, kompakte Hoehe. */
+main .bildwort{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.5fr);gap:clamp(28px,4vw,72px);align-items:center;
+  width:min(var(--maxw), 100% - 2 * var(--pad));margin:var(--sec) auto 0}
+main .bildwort--links > .mitfilm__wort{order:2}
+main .bildwort--vergleich{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+main .bildwort .mitfilm__wort{width:auto!important;min-width:0!important}
+main .bildwort .mitfilm__wort h2{white-space:normal!important;text-wrap:balance}
+main .bildwort__bild{margin:0;border-radius:var(--r-mittel,22px);overflow:hidden;position:relative;background:var(--creme-2)}
+main .bildwort__bild img{display:block;width:100%;height:100%;object-fit:cover}
+main .bildwort__bild--quer{aspect-ratio:1600 / 636}
+main .bildwort__bild--hoch{aspect-ratio:467 / 636}
+main .bildwort__paar{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.4vw,22px);max-width:560px;justify-self:end;width:100%}
+main .bildwort__bild figcaption{position:absolute;left:12px;bottom:12px;display:flex;gap:8px;align-items:baseline;
+  background:rgb(14 13 11 / .72);color:#F7F7F5;border-radius:999px;padding:7px 14px;font-size:13px;line-height:1.2}
+main .bildwort__bild figcaption span{opacity:.75}
+main .bildwort__punkte{list-style:none;margin:clamp(16px,1.6vw,24px) 0 0;padding:0;display:grid;gap:0}
+main .bildwort__punkte li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:14px;padding:12px 0;border-top:1.5px solid rgb(245 165 36 / .55);
+  font-size:clamp(15px,1.05vw,17px);line-height:1.45}
+main .bildwort__punkte li:last-child{border-bottom:1.5px solid rgb(245 165 36 / .55)}
+main .bildwort__punkte b{font-weight:700}
+main .bildwort__punkte span{color:var(--grau)}
+@media (max-width:900px){
+  main .bildwort,main .bildwort--vergleich{grid-template-columns:minmax(0,1fr)}
+  main .bildwort--links > .mitfilm__wort{order:0}
+  main .bildwort__paar{justify-self:stretch;max-width:none}
+}
+@media (max-width:520px){ main .bildwort__punkte li{grid-template-columns:minmax(0,1fr);gap:2px} }
+@media (min-width:901px){ main .bildwort--links{grid-template-columns:minmax(0,1.5fr) minmax(0,.85fr)} }
+/* Blogzeilen Startseite: groesser, mit Datum und Lesezeit, fuenf Beitraege. */
+main .blog .blog__seite > .bzeile:nth-of-type(5){display:grid!important}
+main .blog .blog__seite > .bzeile:nth-of-type(n+6){display:none!important}
+@media (min-width:1100px){
+  main .blog .bzeile{grid-template-columns:clamp(96px,8vw,132px) minmax(0,1fr) auto!important;gap:clamp(14px,1.4vw,22px)!important;padding-block:clamp(12px,1.1vw,18px)!important}
+  main .blog .bzeile__bild{width:100%!important;height:auto!important;aspect-ratio:4 / 3}
+  main .blog .bzeile__bild img{width:100%;height:100%;object-fit:cover}
+}
+/* Ablauf-Karten 01-04 kompakt: Nummer direkt ueber dem Titel, keine Leerflaeche
+   (Auftraggeber 01.12.2026). */
+main .unter__ablauf .schritt{gap:clamp(14px,1.4vw,22px)!important;min-height:0!important;grid-template-rows:auto auto!important;align-content:start}
