@@ -45,6 +45,7 @@ IMAGE_SIZES = json.loads((ROOT/'bild-groessen.json').read_text()) if (ROOT/'bild
 # gelaufen. Fünf der sechs Angaben stehen ohnehin im Artikel. Sie werden von
 # dort gelesen, die Personenzuordnung kommt aus blog-autoren.json.
 BLOG_AUTOREN = json.loads((ROOT/'blog-autoren.json').read_text()) if (ROOT/'blog-autoren.json').exists() else {}
+BLOG_DATEN = json.loads((ROOT/'blog-daten.json').read_text()) if (ROOT/'blog-daten.json').exists() else {}
 MONATE = {'Jan':1,'Feb':2,'Mär':3,'Maer':3,'Apr':4,'Mai':5,'Jun':6,'Jul':7,'Aug':8,'Sep':9,'Okt':10,'Nov':11,'Dez':12}
 
 def blog_beitraege():
@@ -78,6 +79,11 @@ def blog_beitraege():
   if not t: datum=''
   # Leitfaeden tragen kein Datum im Artikel. Dann gilt der Tag, an dem die
   # Datei erstmals veroeffentlicht wurde (erster Commit), Auftraggeber 30.11.2026.
+  # Festes Datum aus blog-daten.json hat Vorrang (Auftraggeber 01.12.2026).
+  if not datum and stamm in BLOG_DATEN:
+   j,mo,d=BLOG_DATEN[stamm].split('-');mn=['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'][int(mo)-1]
+   datum=f'{int(d)}. {mn} {j}'
+   t=re.match(r'(\d{1,2})\.\s*([A-Za-zäöüÄÖÜ]+)\s*(\d{4})',datum)
   if not datum:
    try:
     import subprocess
@@ -170,7 +176,7 @@ META = {
  "projekte/claudia/": ("Claudia: Personal Brand | Klartext Digital", "Personal Brand und Influencer-Content für Claudia: Fotos und Reels, geshootet in Luzern."),
  "projekte/fabio-soltani/": ("Fabio Soltani Interieur: Website | Klartext Digital", "Website für Fabio Soltani Interieur Manufaktur in Wädenswil: Polsterei und Teppiche in vierter Generation, mit Film, Vorher und Nachher und Terminbuchung."),
  "projekte/q-punkt/": ("Q Punkt Gebäudetechnik: Website | Klartext Digital", "Website für die Q Punkt Gebäudetechnik AG in Otelfingen: Leistungen von Energiekonzept bis Sanitär, Referenzen, Ratgeber und Fotos vom eigenen Team."),
- "projekte/markus-amann/": ("Markus Amann: Branding | Klartext Digital", "Markenentwicklung für Markus Amann, Philosophische Praxis in St. Pölten und Wien: zwei Logo-Richtungen mit Raster, Farbwelt, Schrift und Anwendungen."),
+ "projekte/markus-amann/": ("Markus Amann: Branding | Klartext Digital", "Markenentwicklung für Markus Amann, Philosophische Praxis: zwei Markenrichtungen, gezeigt an fertigen Anwendungen."),
  'projekte/': ('Projekte und Referenzen | Klartext Digital', 'Einblicke in die Referenzen von Klartext Digital: Projekte aus Branding, Content und digitalem Marketing.'),
  'blog/': ('Gedanken zu Marke und Marketing | Klartext Digital', 'Artikel und Perspektiven zu Markenaufbau, Websites, Social Media und Strategie. Entdeckt den Blog von Klartext Digital.'),
  'impressum/': ('Impressum | Klartext Digital', 'Impressum der Klartext Digital GmbH, Lohagstrasse 15, 4133 Pratteln, UID CHE-210.244.987.'),
@@ -331,6 +337,7 @@ for source,route in ROUTES.items():
   headline=unescape(re.sub('<[^>]+>','',re.search(r'<h1\b[^>]*>(.*?)</h1>',s,re.S).group(1)))
   article={'@type':'Article','@id':canonical+'#article','headline':headline,'description':desc,'mainEntityOfPage':{'@id':canonical+'#webpage'},'inLanguage':'de-CH','image':preview_image}
   if veroeffentlicht:article['datePublished']=veroeffentlicht.group(1)
+  elif route.startswith('blog/') and route.strip('/').split('/')[-1] in BLOG_DATEN:article['datePublished']=BLOG_DATEN[route.strip('/').split('/')[-1]]
   if CONFIG['organization_verified']:article['publisher']={'@id':BASE+'#organization'}
   graph.append(article)
  # Leistungsseiten: Service mit Anbieter und Einzugsgebiet. Hilft Google
