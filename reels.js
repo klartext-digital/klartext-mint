@@ -2,7 +2,9 @@
    Zwei Aufgaben: laden und laufen erst im Bild — und Ton auf Zuruf.
    Ohne Klick spielt kein Browser Ton ab; der Klick ist die Erlaubnis. */
 (function () {
-  const reels = [].slice.call(document.querySelectorAll('.reel'));
+  /* Nur Karten mit Video: eine .reel-Karte mit Standbild hat nichts zu steuern
+     und warf sonst bei addEventListener/pause einen Fehler (01.12.2026). */
+  const reels = [].slice.call(document.querySelectorAll('.reel')).filter(function (r) { return r.querySelector('video'); });
   if (!reels.length) return;
   const sanft = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
 
