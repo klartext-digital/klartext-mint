@@ -6903,6 +6903,7 @@ main .fakten__wert i{font-style:normal;font-size:.5em;color:var(--violett);margi
 main .fakten__text{flex:1 0 9.6em;font-size:clamp(14.5px,1vw,16px);line-height:1.35;color:color-mix(in srgb, var(--tinte) 70%, transparent)}
 main .fakten__text > span{display:block}
 main .fakten--reihe{grid-template-columns:repeat(3,minmax(0,1fr))}
+main .fakten--reihe .fakten__wert{min-width:0}
 @media (max-width:820px){main .fakten--reihe{grid-template-columns:minmax(0,1fr)}}
 main .ruf__wort.sk > .ruf__punkte{grid-column:2!important;grid-row:2!important;align-self:start;margin:0!important}
 main .ruf__karte--knapp .ruf__wort.sk h2 > span{display:block}
