@@ -6975,3 +6975,12 @@ main .ruf__karte--knapp{container-type:inline-size}
 main .ruf__karte--knapp .ruf__wort.sk h2 > span{white-space:nowrap}
 @media (min-width:821px){main .ruf__karte--knapp .ruf__wort.sk h2{font-size:min(5vw,72px,7.6cqw)!important}}
 @media (max-width:820px){main .ruf__karte--knapp .ruf__wort.sk h2{font-size:min(10.5vw,52px,13.4cqw)!important}}
+/* Textbreite an der Ueberschrift, aber nie schmaler als eine gute Lesespalte:
+   kurze Titel (City54) ergaben sonst eine 3-Wort-Spalte (01.12.2026). */
+@media (min-width:900px){ main .mitfilm__wort{min-width:min(100%, 30em)} }
+/* Nach dem Ueberblick genau EIN Abschnittsabstand (Polster des Ueberblicks),
+   kein zusaetzlicher Aussenabstand des Folgeblocks. */
+main > .fallblick + *{margin-top:0!important}
+/* Film links: Spalten mittauschen, sonst steckt der Text in der schmalen
+   Auto-Spalte und der Film in der breiten (City54, 01.12.2026). */
+@media (min-width:901px){ main .mitfilm--links{grid-template-columns:auto minmax(0,1fr)} }
