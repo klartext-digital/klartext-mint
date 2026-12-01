@@ -6984,3 +6984,11 @@ main > .fallblick + *{margin-top:0!important}
 /* Film links: Spalten mittauschen, sonst steckt der Text in der schmalen
    Auto-Spalte und der Film in der breiten (City54, 01.12.2026). */
 @media (min-width:901px){ main .mitfilm--links{grid-template-columns:auto minmax(0,1fr)} }
+/* GCB Kampagne (01.12.2026): Querformat 16:9 und Quadrat 1:1 nebeneinander,
+   gleich hoch. Spalten im Verhaeltnis der Formate: 16/9 zu 1. */
+main .reels--quer .quer__reihe{display:grid;grid-template-columns:16fr 9fr;gap:clamp(14px,1.6vw,24px);margin-top:clamp(28px,3vw,48px)}
+main .reels--quer .reel{width:auto!important;max-width:none!important;margin:0!important}
+main .reels--quer .reel video{width:100%;height:auto!important;max-height:none!important;display:block;object-fit:cover}
+main .reels--quer .reel--quer video{aspect-ratio:16 / 9}
+main .reels--quer .reel--quadrat video{aspect-ratio:1 / 1}
+@media (max-width:820px){ main .reels--quer .quer__reihe{grid-template-columns:minmax(0,1fr)} }
