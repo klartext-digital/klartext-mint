@@ -7046,7 +7046,19 @@ main .blog .blog__gross .blog__wort{align-content:start!important;padding:clamp(
 main .blog .blog__gross .blog__lead{max-width:58ch}
 main .blog .blog__gross .blog__titel{max-width:24ch}
 /* Rechte Liste fuellt die Hoehe des Artikels links: Zeilen verteilen sich gleichmaessig. */
+/* Block passt in eine Bildschirmhoehe (Auftraggeber 01.12.2026): Foto flach,
+   rechts nur drei weitere Beitraege. */
+main .blog .blog__seite > .bzeile:nth-of-type(n+4){display:none!important}
 @media (min-width:1100px){
-  main .blog .blog__seite{display:flex;flex-direction:column}
-  main .blog .blog__seite > .bzeile{flex:1 1 auto;align-items:center}
+  main .blog .blog__gross .blog__bild{aspect-ratio:auto!important;height:clamp(240px,30vh,360px)!important}
+  main .blog .blog__gross .blog__wort{padding-top:clamp(22px,2vw,34px)!important;padding-bottom:clamp(24px,2.2vw,36px)!important}
+  main .blog .blog__seite{display:flex;flex-direction:column;justify-content:space-between}
 }
+
+/* Aufzaehlungs-Ziffern ueberall im Stil der Leistungsliste (01 Marke ...):
+   Inter 800, Amber, eng gesetzt (Auftraggeber 01.12.2026). */
+main .werke .werk__nr,main .werk__nr{display:block!important;font-size:clamp(22px,1.9vw,32px)!important;font-weight:800!important;
+  letter-spacing:-.05em!important;line-height:.9!important;color:var(--violett)!important;font-variant-numeric:tabular-nums}
+.ndd__nr{font-size:inherit!important;font-weight:800!important;letter-spacing:-.05em;color:var(--violett)!important;
+  width:auto!important;min-width:1.45em;font-variant-numeric:tabular-nums}
+.ndd__liste a:hover .ndd__nr{color:currentColor!important}
