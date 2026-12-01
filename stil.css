@@ -6915,3 +6915,25 @@ main .fakten__wert{min-width:3.1ch}
 main .beitrag .datum{line-height:20px;min-height:20px}
 main .beitrag:not(:has(.datum)) h3{margin-top:40px}
 main .beitrag{align-content:start}
+/* Kennzahl-Kaertchen: Titel, Zahl und Text liegen in allen Karten einer Reihe
+   auf denselben Linien (Auftraggeber 01.12.2026: Zahlen standen versetzt,
+   weil der Text mal ein-, mal zweizeilig war). Gemeinsame Zeilen per subgrid. */
+.uu-zahlen{grid-auto-rows:auto minmax(clamp(70px,7vw,120px),1fr) auto}
+.uu-zahl{grid-row:span 3;grid-template-rows:subgrid;min-height:0}
+.uu-zahl__wert{align-self:end}
+.uu-zahl__text{align-self:start}
+
+/* Kontaktbox: Titel bleibt in der linken Spalte, nie ueber die Liste. */
+main .ruf__karte--knapp .ruf__wort.sk h2{grid-column:1!important}
+@media (max-width:820px){main .ruf__karte--knapp .ruf__wort.sk h2{grid-column:1 / -1!important}}
+/* Fabio Social Media (01.12.2026): Titel, darunter die Kennzahlen in einer
+   Reihe, darunter die drei Videos in voller Breite. */
+main .reels--fakten .fakten--reihe{width:min(var(--maxw), 100% - 2 * var(--pad));margin:clamp(24px,2.4vw,40px) auto 0}
+main .reels--fakten .kopfzeile{width:min(var(--maxw), 100% - 2 * var(--pad));margin-left:auto;margin-right:auto}
+main .reels__reihe.reels__reihe--drei-voll{grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  width:min(var(--maxw), 100% - 2 * var(--pad));margin:clamp(28px,3vw,48px) auto 0!important}
+main .reels__reihe--drei-voll .reel video{max-height:calc(100svh - 140px);object-fit:cover}
+@media (max-width:560px){ main .reels__reihe.reels__reihe--drei-voll{grid-template-columns:repeat(2,minmax(0,1fr))!important} }
+/* Alles an derselben Kante wie der Titel (Inhaltsbox der Sektion). */
+main .reels--fakten .kopfzeile,main .reels--fakten .fakten--reihe,main .reels__reihe.reels__reihe--drei-voll{
+  width:100%!important;max-width:none!important;margin-left:0!important;margin-right:0!important;box-sizing:border-box}
