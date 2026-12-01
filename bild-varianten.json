@@ -1853,10 +1853,6 @@
     {
       "path": "bilder/cl-5-900.webp",
       "width": 900
-    },
-    {
-      "path": "bilder/cl-5-1353.webp",
-      "width": 1353
     }
   ],
   "bilder/cl-6.jpg": [
@@ -2077,6 +2073,24 @@
     {
       "path": "bilder/gcb-stress-kv-900.webp",
       "width": 900
+    }
+  ],
+  "bilder/cl-weit.jpg": [
+    {
+      "path": "bilder/cl-weit-480.webp",
+      "width": 480
+    },
+    {
+      "path": "bilder/cl-weit-900.webp",
+      "width": 900
+    },
+    {
+      "path": "bilder/cl-weit-1600.webp",
+      "width": 1600
+    },
+    {
+      "path": "bilder/cl-weit-2400.webp",
+      "width": 2400
     }
   ]
 }
