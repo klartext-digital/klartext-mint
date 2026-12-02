@@ -7123,3 +7123,10 @@ main .unter__ablauf .schritt > b,main .uu-schritt__nr{font-size:clamp(44px,3.8vw
 .lz__nr{font-size:clamp(34px,4.8vw,92px)!important;line-height:1!important}
 .ndd__nr{font-size:1.1em!important;min-width:1.8em}
 .ndd__liste a:hover .ndd__nr{color:currentColor!important}
+
+/* Projektkarten: Name grösser, Schlagwörter kleiner (Dusan 02.12.2026) */
+main .werke .werk__name{font-size:clamp(20px,1.38vw,26px)!important;line-height:1.15!important}
+main .werke .werk .pillen span{font-size:10.5px!important;padding:2px 8px!important;letter-spacing:.01em}
+main .werke .werk__leiste{gap:8px!important}
+main .werke .werk{display:flex!important;flex-direction:column}
+main .werke .werk__leiste{flex:1 1 auto;align-content:start}
