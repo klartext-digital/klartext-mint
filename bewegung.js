@@ -393,6 +393,13 @@ function zeileHalten(el, dauerMs) {
       block.style.clipPath = 'inset(0 round ' + ecke + 'px)';
       return;
     }
+    /* Seit 26.11.2026 sind die Bloecke schon schmal und rund (zwei
+       Breiten). Das Zusammenziehen schnitt dann in die Karten hinein:
+       Kante klebte am Inhalt (Dusan 02.12.2026). Nur noch Ecken. */
+    if (block.getBoundingClientRect().width < innerWidth - 4) {
+      block.style.clipPath = '';
+      return;
+    }
     const sekt = block.parentElement;
     const stand = { t: 0 };
     const zeichne = () => {
