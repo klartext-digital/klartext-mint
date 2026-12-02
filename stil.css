@@ -7130,3 +7130,6 @@ main .werke .werk .pillen span{font-size:10.5px!important;padding:2px 8px!import
 main .werke .werk__leiste{gap:8px!important}
 main .werke .werk{display:flex!important;flex-direction:column}
 main .werke .werk__leiste{flex:1 1 auto;align-content:start}
+
+/* Erstgespraech-Box kompakter: Polster passend zum kurzen Text (Dusan 02.12.2026) */
+main .erst .erst__karte{padding:clamp(26px,2.6vw,46px) clamp(24px,3.4vw,60px)!important;--erst-pad:clamp(26px,2.6vw,46px)}
