@@ -234,6 +234,10 @@ if (block.closest('.team')) {
 block.style.clipPath = 'inset(0 round ' + ecke + 'px)';
 return;
 }
+if (block.getBoundingClientRect().width < innerWidth - 4) {
+block.style.clipPath = '';
+return;
+}
 const sekt = block.parentElement;
 const stand = { t: 0 };
 const zeichne = () => {
