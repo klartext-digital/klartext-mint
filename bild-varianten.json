@@ -2120,5 +2120,113 @@
       "path": "bilder/fall-amann-zeigen-2-1600.webp",
       "width": 1600
     }
+  ],
+  "bilder/fall-qpunkt-collage.jpg": [
+    {
+      "path": "bilder/fall-qpunkt-collage-480.webp",
+      "width": 480
+    },
+    {
+      "path": "bilder/fall-qpunkt-collage-900.webp",
+      "width": 900
+    },
+    {
+      "path": "bilder/fall-qpunkt-collage-1600.webp",
+      "width": 1600
+    },
+    {
+      "path": "bilder/fall-qpunkt-collage-2400.webp",
+      "width": 2400
+    }
+  ],
+  "bilder/fall-qpunkt-handy.jpg": [
+    {
+      "path": "bilder/fall-qpunkt-handy-480.webp",
+      "width": 480
+    },
+    {
+      "path": "bilder/fall-qpunkt-handy-900.webp",
+      "width": 900
+    },
+    {
+      "path": "bilder/fall-qpunkt-handy-1600.webp",
+      "width": 1600
+    },
+    {
+      "path": "bilder/fall-qpunkt-handy-2400.webp",
+      "width": 2400
+    }
+  ],
+  "bilder/fall-fabio-collage.jpg": [
+    {
+      "path": "bilder/fall-fabio-collage-480.webp",
+      "width": 480
+    },
+    {
+      "path": "bilder/fall-fabio-collage-900.webp",
+      "width": 900
+    },
+    {
+      "path": "bilder/fall-fabio-collage-1600.webp",
+      "width": 1600
+    },
+    {
+      "path": "bilder/fall-fabio-collage-2400.webp",
+      "width": 2400
+    }
+  ],
+  "bilder/fall-fabio-handy.jpg": [
+    {
+      "path": "bilder/fall-fabio-handy-480.webp",
+      "width": 480
+    },
+    {
+      "path": "bilder/fall-fabio-handy-900.webp",
+      "width": 900
+    },
+    {
+      "path": "bilder/fall-fabio-handy-1600.webp",
+      "width": 1600
+    },
+    {
+      "path": "bilder/fall-fabio-handy-2400.webp",
+      "width": 2400
+    }
+  ],
+  "bilder/arbeiten-kopf-collage.jpg": [
+    {
+      "path": "bilder/arbeiten-kopf-collage-480.webp",
+      "width": 480
+    },
+    {
+      "path": "bilder/arbeiten-kopf-collage-900.webp",
+      "width": 900
+    },
+    {
+      "path": "bilder/arbeiten-kopf-collage-1600.webp",
+      "width": 1600
+    },
+    {
+      "path": "bilder/arbeiten-kopf-collage-2400.webp",
+      "width": 2400
+    }
+  ],
+  "bilder/collage-websites.jpg": [
+    {
+      "path": "bilder/collage-websites-480.webp",
+      "width": 480
+    },
+    {
+      "path": "bilder/collage-websites-900.webp",
+      "width": 900
+    },
+    {
+      "path": "bilder/collage-websites-1600.webp",
+      "width": 1600
+    },
+    {
+      "path": "bilder/collage-websites-2400.webp",
+      "width": 2400
+    }
   ]
 }
