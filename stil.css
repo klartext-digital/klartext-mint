@@ -7281,3 +7281,54 @@ main .preise + .abo-was{margin-top:var(--sec)}
   .abo-kond__liste > div{grid-template-columns:minmax(0,1fr);row-gap:4px}
   .abo-kond__liste > div:nth-child(n+2){border-top:1.5px solid var(--violett)}
 }
+
+/* ══ Buehne: einzelne Highlight-Videos der Projektseiten als Box
+   (Dusan 03.12.2026: nur vereinzelt, echtes Logo unscharf dahinter,
+   auch mal Orange, Handy mit 3D-Look und Spiegelung). Klasse .buehne
+   an der Section (.reels oder .mitfilm), Variante .buehne--orange. ═══ */
+main .buehne{--b-grund:radial-gradient(ellipse 70% 80% at 72% 50%,#2A231A 0%,#0E0D0B 70%);
+  --b-logo:url(marke/wortmarke-negativ.svg);--b-logo-deck:.16;--b-text:var(--creme);--b-mut:rgb(247 247 245 / .66);
+  position:relative;isolation:isolate;overflow:hidden;max-width:none!important;
+  margin:var(--sec) var(--rand-voll) 0!important;padding:var(--block-in) max(var(--pad), calc((100% - var(--maxw)) / 2))!important;
+  border-radius:var(--r-flaeche);color:var(--b-text);background:var(--b-grund)}
+main .buehne--orange{--b-grund:radial-gradient(ellipse 75% 85% at 70% 45%,#FFC15A 0%,#F5A524 48%,#D9860C 100%);
+  --b-logo:url(marke/wortmarke-einfarbig.svg);--b-logo-deck:.13;--b-text:var(--tinte);--b-mut:rgb(14 13 11 / .74)}
+/* echtes klartext.-Logo, gross und unscharf */
+main .buehne::before{content:"";position:absolute;z-index:-1;pointer-events:none;left:50%;top:50%;
+  width:min(150%,2100px);aspect-ratio:4105 / 859;transform:translate(-50%,-50%);
+  background:var(--b-logo) center / contain no-repeat;opacity:var(--b-logo-deck);filter:blur(clamp(8px,1vw,16px))}
+/* Schrift: in allen Boxen dieselben Rollen wie auf der Seite */
+main .buehne :is(h2){color:var(--b-text)!important}
+main .buehne .chip{color:var(--b-text)!important;opacity:.85}
+main .buehne :is(.fuehrung,.mitfilm__wort p){color:var(--b-mut)!important;text-transform:none!important;font-weight:400!important;
+  letter-spacing:0!important;font-size:clamp(17px,1.25vw,21px)!important;line-height:1.55!important;max-width:44ch}
+main .buehne .mitfilm__wort p:first-of-type{color:var(--b-text)!important}
+main .buehne .mitfilm__hinweis{font-size:14px!important;color:var(--b-mut)!important;opacity:.8}
+main .buehne .reel figcaption b{color:var(--b-text)}
+main .buehne .reel figcaption span{color:var(--b-mut)}
+main .mitfilm.buehne{display:grid;width:auto;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+main .buehne .reels__reihe{align-items:center}
+/* Handy mit 3D-Look und Spiegelung */
+main .buehne .reel{--rahmen:clamp(6px,.6vw,10px);position:relative;max-width:300px;width:100%;justify-self:center;
+  }
+main .buehne .reel :is(video,img){display:block;width:100%;height:auto;object-fit:cover;aspect-ratio:9 / 18.6!important;
+  box-sizing:border-box;border:var(--rahmen) solid #18181a;border-radius:clamp(24px,2.5vw,42px)!important;background:#000!important;
+  box-shadow:0 0 0 1.5px #6b6b70,inset 0 0 0 1px #000,0 40px 80px rgb(0 0 0 / .5);
+  -webkit-box-reflect:below 6px linear-gradient(transparent 80%,rgb(255 255 255 / .2))}
+main .buehne--orange .reel :is(video,img){box-shadow:0 0 0 1.5px #6b6b70,0 40px 80px rgb(90 45 0 / .45)}
+/* Kamera-Insel und Glanz auf dem Glas */
+main .buehne .reel::before{content:"";position:absolute;z-index:2;left:50%;top:calc(var(--rahmen) + clamp(7px,.7vw,12px));transform:translateX(-50%);
+  width:30%;height:clamp(14px,1.4vw,24px);border-radius:99px;background:#000;pointer-events:none}
+main .buehne .reel::after{content:"";position:absolute;z-index:1;left:0;top:0;width:100%;aspect-ratio:9 / 18.6;pointer-events:none;
+  border-radius:clamp(24px,2.5vw,42px);background:linear-gradient(115deg,rgb(255 255 255 / .16) 0%,rgb(255 255 255 / .04) 28%,transparent 42%)}
+main .buehne .reel__ton{top:clamp(40px,3.6vw,60px)!important;z-index:3}
+main .buehne .reel figcaption{position:relative;z-index:2;margin-top:clamp(64px,6vw,96px)}
+@media (max-width:820px){
+  main .mitfilm.buehne{grid-template-columns:minmax(0,1fr)}
+  main .buehne::before{width:240%}
+  main .buehne .reels__reihe{gap:14px}
+  main .buehne .reel{--rahmen:5px}
+  main .buehne .reels__reihe--eins .reel,main .mitfilm.buehne .reel{max-width:230px;margin-left:auto;margin-right:auto}
+  main .buehne .reel figcaption{margin-top:44px}
+}
+
