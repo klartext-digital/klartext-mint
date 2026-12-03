@@ -7332,3 +7332,11 @@ main .buehne .reel figcaption{position:relative;z-index:2;margin-top:clamp(64px,
   main .buehne .reel figcaption{margin-top:44px}
 }
 
+/* Buehne mit Kopfzeile (.sk) ueber der Handy-Reihe */
+main .buehne .sk{--sk-ink:var(--b-text);width:auto!important;margin-left:0!important;margin-right:0!important}
+main .buehne .sk :is(p,.fuehrung){color:var(--b-mut)!important}
+/* Buehne: Inhalt exakt auf der Seitenkante (--maxw), egal welcher Baustein */
+main .buehne{width:auto!important;max-width:none!important;
+  padding-left:max(var(--pad), calc((100% - var(--maxw)) / 2 - var(--rand-voll)))!important;
+  padding-right:max(var(--pad), calc((100% - var(--maxw)) / 2 - var(--rand-voll)))!important}
+main .buehne :is(.reels__reihe,.reels__reihe.reels__reihe--mit-text,.kopfzeile,.sk){width:auto!important;max-width:none!important;margin-left:0!important;margin-right:0!important;padding-left:0!important;padding-right:0!important}
