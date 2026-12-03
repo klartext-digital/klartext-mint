@@ -2228,5 +2228,23 @@
       "path": "bilder/collage-websites-2400.webp",
       "width": 2400
     }
+  ],
+  "bilder/fall-gcb-geraete.jpg": [
+    {
+      "path": "bilder/fall-gcb-geraete-480.webp",
+      "width": 480
+    },
+    {
+      "path": "bilder/fall-gcb-geraete-900.webp",
+      "width": 900
+    },
+    {
+      "path": "bilder/fall-gcb-geraete-1600.webp",
+      "width": 1600
+    },
+    {
+      "path": "bilder/fall-gcb-geraete-2400.webp",
+      "width": 2400
+    }
   ]
 }
