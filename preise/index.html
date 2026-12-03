@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+.lader{display:none}
+.laedt{overflow:hidden}.laedt body{overflow:hidden}
+/* Ladeschirm "Flug durch die Schrift" (Auftraggeber 28.11.2026, Entwurf H):
+   Durch "klartext." sieht man das Kopfbild; bei 100 % zoomt das Wort mittig
+   auf, bis das Kopfbild den Schirm fuellt, dann blendet die Seite ein. */
+.laedt .lader{display:block;position:fixed;inset:0;z-index:200;isolation:isolate;overflow:hidden;background:#120C08;color:#0E0D0B;font-family:Inter,system-ui,sans-serif;transition:opacity .5s cubic-bezier(.44,0,.56,1)}
+.laedt .korn{z-index:201}
+.lader__bild{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+.lader__deck{position:absolute;inset:0;background:#F3F1EC;mix-blend-mode:lighten;display:grid;place-items:center;transition:opacity .45s ease .4s}
+.lader__wort{margin:0;font-family:Inter,system-ui,sans-serif;font-weight:800;letter-spacing:-.06em;line-height:.8;font-size:min(17vw,30vh);color:#000;white-space:nowrap;transform:translateY(-6%);transform-origin:50% 50%;transition:transform 1.05s cubic-bezier(.7,0,.25,1)}
+.lader__wort i{font-style:normal;color:#F5A524}
+.lader__ui{position:absolute;inset:0;pointer-events:none;transition:opacity .3s ease}
+.lader__oben{position:absolute;left:clamp(20px,3vw,52px);right:clamp(20px,3vw,52px);top:clamp(18px,2.4vw,40px);display:flex;justify-content:space-between;align-items:center;gap:16px}
+.lader__oben img{width:clamp(150px,15vw,250px);height:auto;display:block}
+.lader__klein{margin:0;font-weight:500;font-size:clamp(11px,.9vw,14px);letter-spacing:.04em;text-transform:uppercase}
+.lader__zahl{position:absolute;left:clamp(14px,2.4vw,40px);bottom:clamp(4px,.8vw,14px);font-weight:800;letter-spacing:-.055em;line-height:.82;font-size:clamp(100px,17vw,290px);font-variant-numeric:tabular-nums}
+.lader__zahl i{font-style:normal;font-size:.5em;letter-spacing:-.03em;vertical-align:top;margin-left:.03em}
+.lader__satz{position:absolute;right:clamp(20px,3vw,52px);bottom:clamp(18px,2.4vw,40px);max-width:22ch;text-align:right}
+.lader--zoom .lader__wort{transform:translateY(-6%) scale(70)}
+.lader--zoom .lader__ui{opacity:0}
+.lader--zoom .lader__deck{opacity:0}
+.lader--weg{opacity:0}
+@media (max-width:640px){.lader__wort{font-size:23vw}.lader__satz{left:auto;bottom:auto;top:clamp(64px,10vh,90px);right:clamp(20px,3vw,52px)}}
+@media (prefers-reduced-motion:reduce){.lader__wort,.lader__deck{transition:none}.lader--zoom .lader__wort{transform:translateY(-6%)}}
+</style>
+<title>Preise: Marketing im Abo | Klartext Digital</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%236A00F4'/></svg>">
+<link rel="stylesheet" href="../stil.css?v=2e01a10d">
+<script>/* Der Ladeschirm laeuft beim ersten Aufruf und danach jeden zehnten.
+   Bei jedem Klick auf einen Link waere er kein Auftritt mehr, sondern
+   eine Bremse. Ohne Speicher (privates Fenster) entscheidet der
+   Verweis: von der eigenen Seite kommend bleibt er aus. */
+(function(){var n=0,s=null;try{s=localStorage}catch(e){try{s=sessionStorage}catch(e2){}}
+if(s){try{n=parseInt(s.getItem("kt-lader"),10)||0;s.setItem("kt-lader",String((n+1)%1000))}catch(e){}}
+else if(document.referrer&&document.referrer.indexOf(location.origin)===0){return}
+if(n%10||location.hash)return;document.documentElement.className+=" laedt";
+setTimeout(function(){document.documentElement.classList.remove("laedt")},8000)})();
+(function(){var b=new URLSearchParams(location.search).get("breite");if(b)document.documentElement.style.setProperty("--maxw",parseInt(b,10)+"px")})()</script>
+
+<link rel="icon" href="../marke/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../marke/favicon-32.png" sizes="32x32">
+<link rel="icon" href="../marke/favicon-dunkel-32.png" sizes="32x32" media="(prefers-color-scheme:dark)">
+<link rel="apple-touch-icon" href="../marke/favicon-180.png">
+
+<meta name="description" content="Preise für Marketing im Abo bei Klartext Digital: monatlich statt Projekt für Projekt, mit 6 oder 12 Monaten Laufzeit.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://klartext-digital.github.io/klartext-mint/preise/">
+<meta property="og:title" content="Preise: Marketing im Abo | Klartext Digital">
+<meta property="og:description" content="Preise für Marketing im Abo bei Klartext Digital: monatlich statt Projekt für Projekt, mit 6 oder 12 Monaten Laufzeit.">
+<meta property="og:url" content="https://klartext-digital.github.io/klartext-mint/preise/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_CH">
+<meta property="og:image" content="https://klartext-digital.github.io/klartext-mint/bilder/preis-grund.jpg">
+<link rel="stylesheet" href="../seo.css?v=9e04ee18">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://klartext-digital.github.io/klartext-mint/preise/#webpage", "url": "https://klartext-digital.github.io/klartext-mint/preise/", "name": "Preise: Marketing im Abo | Klartext Digital", "description": "Preise für Marketing im Abo bei Klartext Digital: monatlich statt Projekt für Projekt, mit 6 oder 12 Monaten Laufzeit.", "inLanguage": "de-CH", "publisher": {"@id": "https://klartext-digital.github.io/klartext-mint/#organization"}}, {"@type": "ProfessionalService", "@id": "https://klartext-digital.github.io/klartext-mint/#organization", "name": "Klartext Digital GmbH", "alternateName": ["Klartext Digital"], "url": "https://klartext-digital.github.io/klartext-mint/", "logo": "https://klartext-digital.github.io/klartext-mint/marke/wortmarke.svg", "image": "https://klartext-digital.github.io/klartext-mint/bilder/dienst-3.jpg", "email": "hallo@klartext-digital.ch", "legalName": "Klartext Digital GmbH", "identifier": "CHE-210.244.987", "taxID": "CHE-210.244.987", "address": {"@type": "PostalAddress", "streetAddress": "Lohagstrasse 15", "postalCode": "4133", "addressLocality": "Pratteln", "addressRegion": "BL", "addressCountry": "CH"}, "areaServed": [{"@type": "AdministrativeArea", "name": "Aargau"}, {"@type": "AdministrativeArea", "name": "Appenzell Ausserrhoden"}, {"@type": "AdministrativeArea", "name": "Appenzell Innerrhoden"}, {"@type": "AdministrativeArea", "name": "Basel-Landschaft"}, {"@type": "AdministrativeArea", "name": "Basel-Stadt"}, {"@type": "AdministrativeArea", "name": "Bern"}, {"@type": "AdministrativeArea", "name": "Glarus"}, {"@type": "AdministrativeArea", "name": "Graubünden"}, {"@type": "AdministrativeArea", "name": "Luzern"}, {"@type": "AdministrativeArea", "name": "Nidwalden"}, {"@type": "AdministrativeArea", "name": "Obwalden"}, {"@type": "AdministrativeArea", "name": "St. Gallen"}, {"@type": "AdministrativeArea", "name": "Schaffhausen"}, {"@type": "AdministrativeArea", "name": "Schwyz"}, {"@type": "AdministrativeArea", "name": "Solothurn"}, {"@type": "AdministrativeArea", "name": "Thurgau"}, {"@type": "AdministrativeArea", "name": "Uri"}, {"@type": "AdministrativeArea", "name": "Zug"}, {"@type": "AdministrativeArea", "name": "Zürich"}], "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:00", "closes": "20:00"}], "sameAs": ["https://www.instagram.com/klartextdigital/"], "knowsAbout": ["Webdesign", "Suchmaschinenoptimierung", "Social Media Marketing", "Google Ads", "Meta Ads", "E-Mail-Marketing", "Branding"]}, {"@type": "BreadcrumbList", "@id": "https://klartext-digital.github.io/klartext-mint/preise/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Startseite", "item": "https://klartext-digital.github.io/klartext-mint/"}, {"@type": "ListItem", "position": 2, "name": "Preise.", "item": "https://klartext-digital.github.io/klartext-mint/preise/"}]}]}</script>
+<meta property="og:image:alt" content="Klartext Digital – Webdesign und Marketing">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Preise: Marketing im Abo | Klartext Digital">
+<meta name="twitter:description" content="Preise für Marketing im Abo bei Klartext Digital: monatlich statt Projekt für Projekt, mit 6 oder 12 Monaten Laufzeit.">
+<meta name="twitter:image" content="https://klartext-digital.github.io/klartext-mint/bilder/preis-grund.jpg">
+<script defer src="../messung.js?v=d9a35c72"></script>
+<link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+<link rel="stylesheet" href="https://use.typekit.net/ymt6jvd.css">
+<link rel="preload" href="../fonts/klartext-hand-12.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+
+<div class="lader" id="lader" aria-hidden="true">
+  <img class="lader__bild" src="../bilder/kopf-haar-1600.webp" alt="" decoding="async">
+  <div class="lader__deck"><p class="lader__wort">klartext<i>.</i></p></div>
+  <div class="lader__ui">
+    <div class="lader__oben"><img src="../marke/kd-logo-schwarz.svg" alt="klartext. digital" width="1350" height="259" decoding="async"><p class="lader__klein">Agentur in Pratteln</p></div>
+    <span class="lader__zahl"><b>0</b><i>%</i></span>
+    <p class="lader__klein lader__satz"></p>
+  </div>
+</div>
+
+
+
+<header class="nav">
+  <div class="nav__pille">
+    <a class="nav__mark" href="../" aria-label="Klartext Digital: zur Startseite"><picture><source media="(max-width: 699px)" srcset="../marke/zeichen.svg" width="1010" height="916"><img src="../marke/logo-quer.svg" alt="klartext digital" width="1350" height="259" decoding="async"></picture></a>
+    <nav class="nav__wege" aria-label="Hauptnavigation">
+      <a class="mlink" href="../projekte/"><span class="mlink__bg" aria-hidden="true"></span><span class="mlink__t">Arbeiten</span><span class="mlink__t mlink__t--neu" aria-hidden="true">Arbeiten</span></a>
+      <span class="ndd">
+        <a class="mlink ndd__ausloeser" href="../#leistungen" aria-expanded="false">
+          <span class="mlink__bg" aria-hidden="true"></span>
+          <span class="mlink__t">Leistungen<i class="ndd__chev" aria-hidden="true"></i></span>
+          <span class="mlink__t mlink__t--neu" aria-hidden="true">Leistungen<i class="ndd__chev"></i></span>
+        </a>
+      </span>
+      <a class="mlink" href="../ueber-uns/"><span class="mlink__bg" aria-hidden="true"></span><span class="mlink__t">Über uns</span><span class="mlink__t mlink__t--neu" aria-hidden="true">Über uns</span></a>
+      <a class="mlink" href="../blog/"><span class="mlink__bg" aria-hidden="true"></span><span class="mlink__t">Blog</span><span class="mlink__t mlink__t--neu" aria-hidden="true">Blog</span></a>
+        <a class="mlink" href="./"><span class="mlink__bg" aria-hidden="true"></span><span class="mlink__t">Preise</span><span class="mlink__t mlink__t--neu" aria-hidden="true">Preise</span></a>
+    </nav>
+    <a class="knopf knopf--akzent nav__cta" href="../#kontakt">
+      <span class="rolle"><span>Gespräch buchen</span><span aria-hidden="true">Gespräch buchen</span></span>
+    </a>
+  </div>
+    <div class="ndd__panel" role="group" aria-label="Leistungen im Überblick" aria-hidden="true">
+    <div class="ndd__inhalt">
+      <div class="ndd__spalte ndd__spalte--liste">
+        <ol class="ndd__liste">
+            <li><a href="../branding/" data-i="0"><span class="ndd__nr">01</span><span class="ndd__name">Marke &amp; Strategie</span><i aria-hidden="true">↗</i></a></li>
+            <li><a href="../social-media/" data-i="1"><span class="ndd__nr">02</span><span class="ndd__name">Social Media &amp; Content</span><i aria-hidden="true">↗</i></a></li>
+            <li><a href="../webdesign/" data-i="2"><span class="ndd__nr">03</span><span class="ndd__name">Websites</span><i aria-hidden="true">↗</i></a></li>
+            <li><a href="../performance-marketing/" data-i="3"><span class="ndd__nr">04</span><span class="ndd__name">Performance Marketing</span><i aria-hidden="true">↗</i></a></li>
+            <li><a href="../email-marketing/" data-i="4"><span class="ndd__nr">05</span><span class="ndd__name">E-Mail Marketing</span><i aria-hidden="true">↗</i></a></li>
+            <li><a href="../seo/" data-i="5"><span class="ndd__nr">06</span><span class="ndd__name">SEO</span><i aria-hidden="true">↗</i></a></li>
+            </ol>
+        <a class="mlink mlink--fein ndd__fuss" href="../leistungen/" tabindex="-1"><span class="mlink__bg" aria-hidden="true"></span><span class="mlink__t">Alle Leistungen <i aria-hidden="true">↗</i></span><span class="mlink__t mlink__t--neu" aria-hidden="true">Alle Leistungen <i aria-hidden="true">↗</i></span></a>
+      </div>
+      <div class="ndd__vorschau" aria-hidden="true">
+            <div class="ndd__bild">
+          <img src="../bilder/dienst-1.jpg" alt="" class="ist" width="1200" height="671" decoding="async" loading="lazy" srcset="../bilder/dienst-1-480.webp 480w, ../bilder/dienst-1-626.webp 626w, ../bilder/dienst-1-1200.webp 1200w" sizes="(max-width: 700px) 100vw, 50vw">
+          <img src="../bilder/dienst-2.jpg" alt="" width="1200" height="671" decoding="async" loading="lazy" srcset="../bilder/dienst-2-480.webp 480w, ../bilder/dienst-2-626.webp 626w, ../bilder/dienst-2-1200.webp 1200w" sizes="(max-width: 700px) 100vw, 50vw">
+          <img src="../bilder/dienst-3.jpg" alt="" width="1200" height="671" decoding="async" loading="lazy" srcset="../bilder/dienst-3-480.webp 480w, ../bilder/dienst-3-626.webp 626w, ../bilder/dienst-3-1200.webp 1200w" sizes="(max-width: 700px) 100vw, 50vw">
+          <img src="../bilder/dienst-4.jpg" alt="" width="1200" height="671" decoding="async" loading="lazy" srcset="../bilder/dienst-4-480.webp 480w, ../bilder/dienst-4-626.webp 626w, ../bilder/dienst-4-1200.webp 1200w" sizes="(max-width: 700px) 100vw, 50vw">
+          <img src="../bilder/dienst-5.jpg" alt="" width="1200" height="671" decoding="async" loading="lazy" srcset="../bilder/dienst-5-480.webp 480w, ../bilder/dienst-5-626.webp 626w, ../bilder/dienst-5-1200.webp 1200w" sizes="(max-width: 700px) 100vw, 50vw">
+          <img src="../bilder/dienst-6.jpg" alt="" width="1200" height="671" decoding="async" loading="lazy" srcset="../bilder/dienst-6-480.webp 480w, ../bilder/dienst-6-626.webp 626w, ../bilder/dienst-6-1200.webp 1200w" sizes="(max-width: 700px) 100vw, 50vw">
+            </div>
+            <div class="ndd__saetze">
+          <div class="ndd__satz ist"><b>Positionierung, die sitzt</b><span>Markenstrategie, Wortmarke, Farb- und Schriftsystem, Bildsprache und ein Brand Guide, mit dem euer Team selbst weiterarbeitet.</span></div>
+          <div class="ndd__satz"><b>Regelmässig statt sporadisch</b><span>Redaktionsplan für Instagram, TikTok und LinkedIn, Produktion im festen Takt und eine Community, die betreut wird.</span></div>
+          <div class="ndd__satz"><b>Auftritte, die verkaufen</b><span>Konzept, Gestaltung und Umsetzung. Schnell, auffindbar und so gebaut, dass ihr Inhalte selbst pflegen könnt.</span></div>
+          <div class="ndd__satz"><b>Budget, das arbeitet</b><span>Google Ads, Meta Ads, TikTok Ads und LinkedIn Ads mit sauberem Tracking und laufender Optimierung.</span></div>
+          <div class="ndd__satz"><b>Der Kanal, der euch gehört</b><span>Newsletter, automatisierte Strecken und Segmentierung. Keine Plattform dazwischen, keine Reichweite auf Miete.</span></div>
+          <div class="ndd__satz"><b>Gefunden, wenn gesucht wird</b><span>Technische Prüfung, verständliche Inhalte und laufende Auswertung. Als eigenes Projekt oder als Teil des Abos.</span></div>
+            </div>
+          </div>
+    </div>
+  </div>
+</header>
+
+<main><nav class="seo-breadcrumb" aria-label="Brotkrumennavigation"><a class="mlink mlink--fein" href="../"><span class="mlink__bg" aria-hidden="true"></span><span class="mlink__t">Startseite</span><span class="mlink__t mlink__t--neu" aria-hidden="true">Startseite</span></a> <span aria-hidden="true">/</span> <span aria-current="page">Preise.</span></nav><!-- ══ Eigene Preisseite: alle "Preise"-Links fuehren hierher (Dusan 03.12.2026) ══ -->
+  <section class="uu-kopf uu-kopf--leistung">
+    <img class="uu-kopf__bild" src="../bilder/preis-grund.jpg" sizes="100vw" alt="" fetchpriority="high" decoding="async" width="1176" height="1024" srcset="../bilder/preis-grund-480.webp 480w, ../bilder/preis-grund-626.webp 626w, ../bilder/preis-grund-1176.webp 1176w">
+    <p class="uu-klein uu-kopf__l">Preise</p>
+    <h1 class="uu-kopf__titel" style="--zeichen:6"><span>Preise<i>.</i></span></h1>
+    <p class="uu-klein uu-kopf__r">Marketing im Abo</p>
+  </section>
+
+  <section class="preise" id="preise">
+    <div class="preise__kopf sk">
+      <span class="chip chip--hell" data-rein>Preise</span>
+      <h2 class="mitte" data-rein-zeilen><span>Ein Team, fest gebucht.</span></h2>
+      <p class="preise__lead" data-rein><span class="sk__hell">Monatlich statt Projekt für Projekt.</span> Ihr bucht Kapazität,
+        keine Stunden, und wisst vom ersten Tag an, was es kostet. Das Abo läuft 6 oder 12 Monate,
+        mit 12 Monaten spart ihr 15 %. Je nach Paket sind Social Media, Content-Tage, Google Ads
+        oder E-Mail Marketing enthalten, immer mit fester Ansprechperson.</p>
+      <div class="schalter" id="schalter" data-rein>
+        <button class="ist" data-takt="lang">12 Monate <em>−15 %</em></button>
+        <button data-takt="kurz">6 Monate</button>
+      </div>
+    </div>
+
+    <div class="preise__raster">
+      <article class="paket" data-rein>
+        <span class="paket__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4Z"/></svg></span><h3>Start</h3>
+        <p class="paket__unter">Laufende Social-Media-Betreuung mit regelmässigen Content-Tagen.</p>
+        <p class="paket__preis"><i>CHF</i>
+          <span class="preis">
+            <span class="preis__alt">1&rsquo;990</span>
+            <span class="preis__neu">1&rsquo;692</span>
+          </span>
+          <span class="brush"><span class="brush__t">/Monat</span></span></p>
+        <ul class="haken">
+          <li>Social Media komplett betreut: LinkedIn, TikTok, YouTube</li>
+          <li>Redaktionsplan, Produktion und Veröffentlichung</li>
+          <li>Regelmässige Content-Tage</li>
+          <li>Feste Ansprechperson</li>
+          <li class="aus">Mehr Content-Tage pro Monat</li>
+          <li class="aus">Google Ads oder E-Mail Marketing</li>
+          <li class="aus">Broschüren und PDF-Unterlagen</li>
+          <li class="aus">Design-Vorlagen fürs Team</li>
+        </ul>
+        <a class="knopf knopf--rand gross voll" href="../#kontakt">
+          <span class="rolle"><span>Start wählen</span><span aria-hidden="true">Start wählen</span></span>
+        </a>
+      </article>
+
+      <article class="paket paket--voll" data-rein>
+        <span class="brush paket__tipp"><span class="brush__t">Beliebt</span></span>
+        <span class="paket__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 20V10"/><path d="M12 20V4"/><path d="M18 20v-6"/></svg></span><h3>Wachstum</h3>
+        <p class="paket__unter">Mehr Content, dazu Werbung oder Newsletter und Unterlagen fürs Team.</p>
+        <p class="paket__preis"><i>CHF</i>
+          <span class="preis">
+            <span class="preis__alt">2&rsquo;990</span>
+            <span class="preis__neu">2&rsquo;542</span>
+          </span>
+          <span class="brush"><span class="brush__t">/Monat</span></span></p>
+        <ul class="haken">
+          <li>Social Media komplett betreut: LinkedIn, TikTok, YouTube</li>
+          <li>Redaktionsplan, Produktion und Veröffentlichung</li>
+          <li>Mehr Content-Tage pro Monat</li>
+          <li>Feste Ansprechperson</li>
+          <li>Wahlweise Google Ads oder E-Mail Marketing</li>
+          <li>Broschüren und PDF-Unterlagen</li>
+          <li>Design-Vorlagen fürs Team</li>
+          <li>Monatlicher Report</li>
+        </ul>
+        <a class="knopf knopf--akzent gross voll" href="../#kontakt">
+          <span class="rolle"><span>Wachstum wählen</span><span aria-hidden="true">Wachstum wählen</span></span>
+        </a>
+      </article>
+    </div>
+    <p class="preise__fuss" data-rein>Preise in CHF pro Monat, zuzüglich 8,1&nbsp;% MWST. Laufzeit 6 Monate oder 12 Monate mit 15&nbsp;% Rabatt.
+      Das Abo endet automatisch nach Ablauf der Laufzeit: keine Kündigung, keine Kündigungsfrist, keine stillschweigende Verlängerung.</p>
+
+    <aside class="erst erst--ohne-foto" data-rein>
+      <div class="erst__karte">
+        <div class="erst__text">
+          <span class="erst__marke">Kostenloses Erstgespräch</span>
+          <h3 class="erst__titel">15 Minuten. <i>Klarheit.</i></h3>
+          <p class="erst__lead">Ihr schildert, woran ihr gerade arbeitet. Wir sagen euch, ob wir
+            dafür die Richtigen sind, was es ungefähr kostet und womit wir anfangen würden.
+            Passt es nicht, sagen wir das auch. Dann habt ihr wenigstens eine zweite Meinung.</p>
+
+          <div class="erst__aktion">
+            <a class="knopf knopf--akzent gross erst__knopf" href="../#kontakt">
+              <span class="rolle"><span>15 Minuten buchen</span><span aria-hidden="true">15 Minuten buchen</span></span>
+            </a>
+            <p class="erst__rahmen">Kostenlos, per Video oder Telefon.</p>
+          </div>
+        </div>
+
+        <!-- Maria vorerst raus (01.12.2026), spaeter wieder rein:
+        <div class="erst__seite">
+          <span class="erst__foto" aria-hidden="true"></span>
+        </div> -->
+      </div>
+    </aside>
+  </section>
+</main>
+
+<footer class="fuss">
+  <div class="fuss__oben">
+    <div class="fuss__reden">
+      <span class="chip chip--hell" data-rein>Kontakt</span>
+      <h2>Reden wir.</h2>
+      <div class="fuss__aktion">
+        <a class="knopf knopf--dunkel fuss__cta" href="../#kontakt">Gespräch buchen <i aria-hidden="true">→</i></a>
+        <a class="mlink mlink--fein fuss__mail" href="mailto:hallo@klartext-digital.ch"><span class="mlink__bg" aria-hidden="true"></span><span class="mlink__t">hallo@klartext-digital.ch</span><span class="mlink__t mlink__t--neu" aria-hidden="true">hallo@klartext-digital.ch</span></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="fuss__mitte">
+    <div class="fuss__adresse">
+      <a class="fuss__logo" href="../" aria-label="Klartext Digital: zur Startseite"><img src="../marke/logo-fuss.svg" alt="klartext. digital" loading="lazy" width="766" height="314" decoding="async"></a>
+      <p class="fuss__ort">Lohagstrasse 15, 4133 Pratteln<br>
+        Schwerpunkt Region Basel und Aargau<br>
+        Mo bis Fr, 08:00 bis 20:00</p>
+    </div>
+    <nav class="fuss__spalte fuss__spalte--leistungen" aria-label="Leistungen">
+      <p class="fuss__kopf">Leistungen</p>
+      <div class="fuss__liste"><a class="mlink" href="../marketing-abo/"><span class="mlink__bg" aria-hidden="true"></span><span class="mlink__t">Marketing im Abo</span><span class="mlink__t mlink__t--neu" aria-hidden="true">Marketing im Abo</span></a><a class="mlink" href="../projektarbeit/"><span class="mlink__bg" aria-hidden="true"></span><span class="mlink__t">Projektarbeit</span><span class="mlink__t mlink__t--neu" aria-hidden="true">Projektarbeit</span></a><a class="mlink" href="../branding/"><span class="mlink__bg" aria-hidden="true"></span><span class="mlink__t">Branding</span><span class="mlink__t mlink__t--neu" aria-hidden="true">Branding</span></a><a class="mlink" href="../social-media/"><span class="mlink__bg" aria-hidden="true"></span><span class="mlink__t">Social Media</span><span class="mlink__t mlink__t--neu" aria-hidden="true">Social Media</span></a><a class="mlink" href="../webdesign/"><span class="mlink__bg" aria-hidden="true"></span><span class="mlink__t">Websites</span><span class="mlink__t mlink__t--neu" aria-hidden="true">Websites</span></a><a class="mlink" href="../performance-marketing/"><span class="mlink__bg" aria-hidden="true"></span><span class="mlink__t">Performance Marketing</span><span class="mlink__t mlink__t--neu" aria-hidden="true">Performance Marketing</span></a><a class="mlink" href="../email-marketing/"><span class="mlink__bg" aria-hidden="true"></span><span class="mlink__t">E-Mail Marketing</span><span class="mlink__t mlink__t--neu" aria-hidden="true">E-Mail Marketing</span></a><a class="mlink" href="../seo/"><span class="mlink__bg" aria-hidden="true"></span><span class="mlink__t">SEO</span><span class="mlink__t mlink__t--neu" aria-hidden="true">SEO</span></a></div>
+    </nav>
+    <nav class="fuss__spalte" aria-label="Seiten">
+      <p class="fuss__kopf">Seiten</p>
+      <a class="mlink" href="../projekte/"><span class="mlink__bg" aria-hidden="true"></span><span class="mlink__t">Arbeiten</span><span class="mlink__t mlink__t--neu" aria-hidden="true">Arbeiten</span></a><a class="mlink" href="../ueber-uns/"><span class="mlink__bg" aria-hidden="true"></span><span class="mlink__t">Über uns</span><span class="mlink__t mlink__t--neu" aria-hidden="true">Über uns</span></a><a class="mlink" href="../blog/"><span class="mlink__bg" aria-hidden="true"></span><span class="mlink__t">Blog</span><span class="mlink__t mlink__t--neu" aria-hidden="true">Blog</span></a><a class="mlink" href="./"><span class="mlink__bg" aria-hidden="true"></span><span class="mlink__t">Preise</span><span class="mlink__t mlink__t--neu" aria-hidden="true">Preise</span></a><a class="mlink" href="../#kontakt"><span class="mlink__bg" aria-hidden="true"></span><span class="mlink__t">Kontakt</span><span class="mlink__t mlink__t--neu" aria-hidden="true">Kontakt</span></a>
+    </nav>
+    <div class="fuss__folgen">
+      <p class="fuss__kopf">Folgen</p>
+      <div class="fuss__sozial">
+          <a class="mlink mlink--fein" href="https://www.instagram.com/klartextdigital/" aria-label="Instagram" target="_blank" rel="noopener"><span class="mlink__bg" aria-hidden="true"></span><span class="mlink__t"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="5.4"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></span><span class="mlink__t mlink__t--neu" aria-hidden="true"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="5.4"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></span></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="fuss__recht">
+    <p>2026 Klartext Digital GmbH&nbsp;· <span class="untrennbar">UID CHE-210.244.987</span>&nbsp;· Alle Rechte vorbehalten</p>
+    <nav>
+      <a class="mlink mlink--fein" href="../impressum/"><span class="mlink__bg" aria-hidden="true"></span><span class="mlink__t">Impressum</span><span class="mlink__t mlink__t--neu" aria-hidden="true">Impressum</span></a>
+      <a class="mlink mlink--fein" href="../datenschutz/"><span class="mlink__bg" aria-hidden="true"></span><span class="mlink__t">Datenschutz</span><span class="mlink__t mlink__t--neu" aria-hidden="true">Datenschutz</span></a>
+    </nav>
+    <div class="kd-credit"><a href="https://klartext-digital.ch" aria-label="Website von Klartext Digital GmbH"><span>Website von</span><img src="../marke/kd-logo-schwarz.svg" alt="Klartext Digital" loading="lazy" width="1350" height="259" decoding="async"></a></div>
+  </div>
+
+  <!-- Riesige Wortmarke als Grafik, unten angeschnitten -->
+  <div class="fuss__wortmarke" aria-hidden="true"><img src="../marke/wortmarke-negativ.svg" alt="" width="4105" height="859" decoding="async"></div>
+</footer>
+
+<script defer src="../js/lenis.min.js?v=d3cf4de4"></script>
+<script defer src="../js/gsap.min.js?v=92bb9a96"></script>
+<script defer src="../js/ScrollTrigger.min.js?v=b0b14d67"></script>
+<script defer src="../lader.js?v=f5fb719b"></script>
+<script defer src="../bewegung.js?v=346d2b01"></script>
+<script defer src="../fragen.js?v=4413f503"></script>
+<script defer src="../zeiger.js?v=0dfb912e"></script>
+<script defer src="../menue.js?v=66d6e9f0"></script>
+<script defer src="../rechner.js?v=689fee95"></script>
+</body>
+</html>
