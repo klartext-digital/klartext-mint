@@ -7281,3 +7281,9 @@ main .preise + .abo-was{margin-top:var(--sec)}
   .abo-kond__liste > div{grid-template-columns:minmax(0,1fr);row-gap:4px}
   .abo-kond__liste > div:nth-child(n+2){border-top:1.5px solid var(--violett)}
 }
+
+/* Geraete-Bild mit Bildschirm UND Handy: am Handy ganz zeigen, nicht auf 4:5
+   zuschneiden (sonst faellt das Handy im Bild weg). Dusan 03.12.2026, GCB. */
+@media (max-width:700px){
+  main .galerie__bild--geraet.galerie__bild--ganz,main .galerie__bild--geraet.galerie__bild--ganz img{aspect-ratio:8 / 5!important;height:auto!important;min-height:0!important}
+}
