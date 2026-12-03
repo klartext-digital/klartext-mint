@@ -186,5 +186,12 @@
     "article": true,
     "image": "bilder/br-guide.jpg",
     "rang": 89
+  },
+  "preise/": {
+    "title": "Preise: Marketing im Abo | Klartext Digital",
+    "description": "Preise für Marketing im Abo bei Klartext Digital: monatlich statt Projekt für Projekt, mit 6 oder 12 Monaten Laufzeit.",
+    "label": "Preise.",
+    "article": false,
+    "image": "bilder/preis-grund.jpg"
   }
 }
