@@ -25,3 +25,22 @@
     }, { rootMargin: '600px 0px' }).observe(g);
   });
 })();
+/* Eigener Mauszeiger: ueber der eingebetteten Seite bekommt unsere Seite
+   keine Mausbewegungen mehr, der Ring bliebe stehen. Darum blenden wir ihn
+   aus, sobald die Maus in die Naehe des Bildschirms kommt (Rand 28 px), und
+   wieder ein, sobald sie ausserhalb ist. */
+(function () {
+  const schirme = [...document.querySelectorAll('.livebild__geraet .mac__schirm, .livebild__geraet .telefon__schirm')];
+  if (!schirme.length) return;
+  const html = document.documentElement, R = 28;
+  document.addEventListener('pointermove', (e) => {
+    const nah = schirme.some((s) => {
+      const r = s.getBoundingClientRect();
+      return r.width && e.clientX > r.left - R && e.clientX < r.right + R && e.clientY > r.top - R && e.clientY < r.bottom + R;
+    });
+    html.classList.toggle('zeiger-aus', nah);
+  }, { passive: true });
+  window.addEventListener('blur', () => {
+    if (document.activeElement && document.activeElement.closest('.livebild')) html.classList.add('zeiger-aus');
+  });
+})();

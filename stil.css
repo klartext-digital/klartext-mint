@@ -7371,3 +7371,20 @@ main .livebild .telefon{display:none;width:min(78vw,320px);margin:0 auto;padding
 /* Nach jeder Handy-/Live-Box folgt der normale Abschnitt-Abstand,
    auch wenn der naechste Baustein selbst oben keinen hat (.unter__leib). */
 main .handybox + :is(section,div,figure){margin-top:var(--sec)!important}
+html.zeiger-aus .zeiger{opacity:0!important;transition:opacity .15s}
+/* Galerie Uebersicht (Red Bull, Dusan 04.12.2026): ganze Fotos, nicht
+   beschnitten, kleiner, mit Bildtext. 6 je Reihe, Tablet 3, Handy 2. */
+main .gal__raster.gal__raster--uebersicht{columns:auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(14px,1.4vw,22px);align-items:start}
+main .gal__raster--uebersicht .gal__stueck{margin:0}
+main .gal__raster--uebersicht img{width:100%;height:auto;aspect-ratio:auto!important;object-fit:contain!important;border-radius:var(--r-mittel,14px)}
+main .gal__raster--uebersicht figcaption{margin-top:10px;display:grid;gap:2px;font-size:14px;line-height:1.35}
+main .gal__raster--uebersicht figcaption b{font-weight:600;color:var(--tinte)}
+main .gal__raster--uebersicht figcaption span{color:var(--grau)}
+@media (max-width:1100px){main .gal__raster.gal__raster--uebersicht{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){main .gal__raster.gal__raster--uebersicht{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* gleiche Hoehe, ganze Fotos: Breite je nach Seitenverhaeltnis */
+main .gal__raster.gal__raster--uebersicht{display:flex;width:min(var(--maxw), 100% - 2 * var(--pad));margin-left:auto;margin-right:auto}
+main .gal__raster--uebersicht .gal__stueck{flex:var(--ar,.8) 1 0;min-width:0}
+@media (max-width:1100px){main .gal__raster.gal__raster--uebersicht{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){main .gal__raster.gal__raster--uebersicht{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:1100px){main .gal__raster.gal__raster--uebersicht{width:auto;margin-left:0;margin-right:0}}
