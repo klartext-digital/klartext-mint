@@ -7394,8 +7394,8 @@ main .gal__raster--uebersicht figcaption{margin-top:14px;font-size:clamp(15px,1.
 @media (max-width:640px){main .gal__raster--uebersicht .gal__stueck{flex-basis:calc(var(--ar,.8) * 55%)}}
 /* ══ Filmbox: Querformat-Film als Herzstueck in der dunklen Box, halb
    Video, halb Text (Red Bull, Dusan 04.12.2026). Basis = .handybox. ═══ */
-main .filmbox{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(28px,4vw,72px);align-items:center;align-content:center}
-main .filmbox--rechts{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+main .filmbox{display:grid;grid-template-columns:minmax(0,2.5fr) minmax(0,1fr);gap:clamp(28px,4vw,72px);align-items:center;align-content:center}
+main .filmbox--rechts{grid-template-columns:minmax(0,1fr) minmax(0,2.5fr)}
 /* gleiche Flaeche wie die anderen dunklen Boxen (Dusan 04.12.2026) */
 @media (min-width:901px){main .handybox.filmbox{min-height:min(100svh,960px)}}
 main .filmbox .filmbox__text .fuehrung{margin-top:clamp(14px,1.4vw,22px)}
@@ -7410,3 +7410,8 @@ main .handybox .reel.filmbox__film .reel__ton{top:14px!important}
   main .filmbox--rechts .filmbox__film{order:2}
 }
 main .fallfilm.fallfilm--abstand{margin-top:var(--sec)!important}
+
+/* Filmtitel genau zwei Zeilen, Groesse passt sich der Textspalte an (Dusan 04.12.2026) */
+main .filmbox .filmbox__text{container-type:inline-size}
+main .filmbox .filmbox__titel span{display:block;white-space:nowrap}
+main .filmbox .filmbox__titel{font-size:min(clamp(40px,4.4vw,76px),13.4cqw)}
