@@ -137,11 +137,10 @@ setTimeout(function(){document.documentElement.classList.remove("laedt")},8000)}
     <p class="fallblick__text" data-rein><span>Red Bull bringt die Winter Edition,</span> das Grand Casino Baden hat die Bar. Statt Dosen neben die Kasse zu stellen, sind daraus zwei eigene Drinks geworden: einer zur blauen Edition, einer zur orangen.</p>
   </section>
 
-  <!-- ══ Film ══ -->
-  <section class="fallfilm">
-    <figure class="fall__film artikel__bild fall__gross" data-rein>
-    <div class="reel reel--quer">
-      <video src="../video/rb-bar.mp4" poster="../video/rb-bar-poster.jpg"
+  <!-- ══ Film Blaue Edition (Herzstueck, Dusan 04.12.2026) ══ -->
+  <section class="filmbox handybox" data-rein>
+    <figure class="reel reel--quer filmbox__film">
+      <video src="../video/rb-film-blau.mp4" poster="../video/rb-film-blau-poster.jpg"
              muted loop playsinline preload="none"></video>
       <button class="reel__ton" type="button" aria-label="Ton einschalten">
         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -150,8 +149,11 @@ setTimeout(function(){document.documentElement.classList.remove("laedt")},8000)}
           <path class="reel__kreuz" d="m15.8 10.2 4.4 3.6M20.2 10.2l-4.4 3.6"/>
         </svg>
       </button>
-    </div>
     </figure>
+    <div class="filmbox__text">
+      <h2 data-rein-zeilen><span>Iced Gummy im Film.</span></h2>
+      <p class="fuehrung" data-rein>Gedreht am Abend an der Bar im Grand Casino Baden: der Film zur blauen Edition.</p>
+    </div>
   </section>
 
   <!-- ══ Einstieg und Fakten ══ -->
@@ -202,6 +204,25 @@ setTimeout(function(){document.documentElement.classList.remove("laedt")},8000)}
     </div>
   </section>
 
+  <!-- ══ Film Orange Edition ══ -->
+  <section class="filmbox handybox filmbox--rechts" data-rein>
+    <div class="filmbox__text">
+      <h2 data-rein-zeilen><span>Der zweite Drink im Film.</span></h2>
+      <p class="fuehrung" data-rein>Gleiche Bar, gleicher Abend, anderer Ton: der Film zur orangen Edition.</p>
+    </div>
+    <figure class="reel reel--quer filmbox__film">
+      <video src="../video/rb-film-orange.mp4" poster="../video/rb-film-orange-poster.jpg"
+             muted loop playsinline preload="none"></video>
+      <button class="reel__ton" type="button" aria-label="Ton einschalten">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path class="reel__horn" d="M4 9.5h3.4L12 5.6v12.8L7.4 14.5H4z"/>
+          <path class="reel__welle" d="M15.6 9.4a3.6 3.6 0 0 1 0 5.2M18.2 7a7.2 7.2 0 0 1 0 10"/>
+          <path class="reel__kreuz" d="m15.8 10.2 4.4 3.6M20.2 10.2l-4.4 3.6"/>
+        </svg>
+      </button>
+    </figure>
+  </section>
+
   <!-- ══ Orange Edition ══ -->
   <section class="gal">
     <div class="kopfzeile sk">
@@ -241,41 +262,21 @@ setTimeout(function(){document.documentElement.classList.remove("laedt")},8000)}
     </div>
   </section>
 
-  <!-- ══ Die Filme (30.11.2026) ══ -->
-  <section class="reels reels--filme">
-    <div class="kopfzeile sk">
-      <div>
-        <span class="chip" data-rein>Filme</span>
-        <h2 data-rein-zeilen><span>Zwei Drinks, zwei Filme.</span></h2>
-      </div>
-      <p class="fuehrung" data-rein>Gedreht am selben Abend an der Bar: ein Film zur blauen Edition, einer zur orangen.</p>
+  <!-- ══ Film ══ -->
+  <section class="fallfilm fallfilm--abstand">
+    <figure class="fall__film artikel__bild fall__gross" data-rein>
+    <div class="reel reel--quer">
+      <video src="../video/rb-bar.mp4" poster="../video/rb-bar-poster.jpg"
+             muted loop playsinline preload="none"></video>
+      <button class="reel__ton" type="button" aria-label="Ton einschalten">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path class="reel__horn" d="M4 9.5h3.4L12 5.6v12.8L7.4 14.5H4z"/>
+          <path class="reel__welle" d="M15.6 9.4a3.6 3.6 0 0 1 0 5.2M18.2 7a7.2 7.2 0 0 1 0 10"/>
+          <path class="reel__kreuz" d="m15.8 10.2 4.4 3.6M20.2 10.2l-4.4 3.6"/>
+        </svg>
+      </button>
     </div>
-    <div class="reels__reihe reels__reihe--filme" data-rein>
-      <figure class="reel reel--quer">
-        <video src="../video/rb-film-blau.mp4" poster="../video/rb-film-blau-poster.jpg"
-               muted loop playsinline preload="none"></video>
-        <button class="reel__ton" type="button" aria-label="Ton einschalten">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path class="reel__horn" d="M4 9.5h3.4L12 5.6v12.8L7.4 14.5H4z"/>
-            <path class="reel__welle" d="M15.6 9.4a3.6 3.6 0 0 1 0 5.2M18.2 7a7.2 7.2 0 0 1 0 10"/>
-            <path class="reel__kreuz" d="m15.8 10.2 4.4 3.6M20.2 10.2l-4.4 3.6"/>
-          </svg>
-        </button>
-        <figcaption><b>Red Bull Winter Edition</b><span>Blaue Edition</span></figcaption>
-      </figure>
-      <figure class="reel reel--quer">
-        <video src="../video/rb-film-orange.mp4" poster="../video/rb-film-orange-poster.jpg"
-               muted loop playsinline preload="none"></video>
-        <button class="reel__ton" type="button" aria-label="Ton einschalten">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path class="reel__horn" d="M4 9.5h3.4L12 5.6v12.8L7.4 14.5H4z"/>
-            <path class="reel__welle" d="M15.6 9.4a3.6 3.6 0 0 1 0 5.2M18.2 7a7.2 7.2 0 0 1 0 10"/>
-            <path class="reel__kreuz" d="m15.8 10.2 4.4 3.6M20.2 10.2l-4.4 3.6"/>
-          </svg>
-        </button>
-        <figcaption><b>Red Bull Winter Edition</b><span>Orange Edition</span></figcaption>
-      </figure>
-    </div>
+    </figure>
   </section>
 
   <!-- ══ Wie es entstand ══ -->

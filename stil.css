@@ -7388,3 +7388,19 @@ main .gal__raster--uebersicht .gal__stueck{flex:var(--ar,.8) 1 0;min-width:0}
 @media (max-width:1100px){main .gal__raster.gal__raster--uebersicht{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:640px){main .gal__raster.gal__raster--uebersicht{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:1100px){main .gal__raster.gal__raster--uebersicht{width:auto;margin-left:0;margin-right:0}}
+/* ══ Filmbox: Querformat-Film als Herzstueck in der dunklen Box, halb
+   Video, halb Text (Red Bull, Dusan 04.12.2026). Basis = .handybox. ═══ */
+main .filmbox{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(28px,4vw,72px);align-items:center}
+main .filmbox--rechts{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
+main .filmbox .filmbox__text .fuehrung{margin-top:clamp(14px,1.4vw,22px)}
+main .filmbox .filmbox__text h2{margin-top:10px}
+main .handybox .reel.filmbox__film{max-width:none;width:100%;margin:0;justify-self:stretch}
+main .handybox .reel.filmbox__film::before,main .handybox .reel.filmbox__film::after{content:none}
+main .handybox .reel.filmbox__film video{aspect-ratio:16 / 9!important;border:0!important;border-radius:var(--r-gross)!important;
+  box-shadow:0 0 0 1px rgb(255 255 255 / .08),0 34px 80px rgb(0 0 0 / .55)!important;-webkit-box-reflect:none!important}
+main .handybox .reel.filmbox__film .reel__ton{top:14px!important}
+@media (max-width:900px){
+  main .filmbox,main .filmbox--rechts{grid-template-columns:minmax(0,1fr)}
+  main .filmbox--rechts .filmbox__film{order:2}
+}
+main .fallfilm.fallfilm--abstand{margin-top:var(--sec)!important}
