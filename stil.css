@@ -7418,3 +7418,8 @@ main .filmbox .filmbox__titel{font-size:min(clamp(40px,4.4vw,76px),13.4cqw)}
 
 /* Breite Wortmarken (Aesthetics Medical) brauchen mehr Breite, sonst wirken sie winzig (Dusan 05.12.2026) */
 .werk__marke.werk__marke--breit{width:min(78%,500px)}
+/* Livebild ohne Scrollbalken (Dusan 05.12.2026): die eingebettete Seite
+   ist 20 px breiter als der Bildschirm, der Balken rechts liegt ausserhalb
+   und wird vom Schirm abgeschnitten. Gescrollt wird weiter mit Rad/Finger. */
+.live__rahmen{overflow:hidden}
+.live__rahmen iframe{width:calc(100% + 20px)}
