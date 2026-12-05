@@ -2270,5 +2270,137 @@
       "path": "bilder/fall-qpunkt-handy-karte-1600.webp",
       "width": 1600
     }
+  ],
+  "bilder/fall-fabio-wand-karte.jpg": [
+    {
+      "path": "bilder/fall-fabio-wand-karte-480.webp",
+      "width": 480
+    },
+    {
+      "path": "bilder/fall-fabio-wand-karte-900.webp",
+      "width": 900
+    },
+    {
+      "path": "bilder/fall-fabio-wand-karte-1600.webp",
+      "width": 1600
+    }
+  ],
+  "bilder/fall-qpunkt-wand-karte.jpg": [
+    {
+      "path": "bilder/fall-qpunkt-wand-karte-480.webp",
+      "width": 480
+    },
+    {
+      "path": "bilder/fall-qpunkt-wand-karte-900.webp",
+      "width": 900
+    },
+    {
+      "path": "bilder/fall-qpunkt-wand-karte-1600.webp",
+      "width": 1600
+    }
+  ],
+  "bilder/fall-fabio-wand.jpg": [
+    {
+      "path": "bilder/fall-fabio-wand-480.webp",
+      "width": 480
+    },
+    {
+      "path": "bilder/fall-fabio-wand-900.webp",
+      "width": 900
+    },
+    {
+      "path": "bilder/fall-fabio-wand-1600.webp",
+      "width": 1600
+    },
+    {
+      "path": "bilder/fall-fabio-wand-2400.webp",
+      "width": 2400
+    }
+  ],
+  "bilder/fall-qpunkt-wand.jpg": [
+    {
+      "path": "bilder/fall-qpunkt-wand-480.webp",
+      "width": 480
+    },
+    {
+      "path": "bilder/fall-qpunkt-wand-900.webp",
+      "width": 900
+    },
+    {
+      "path": "bilder/fall-qpunkt-wand-1600.webp",
+      "width": 1600
+    },
+    {
+      "path": "bilder/fall-qpunkt-wand-2400.webp",
+      "width": 2400
+    }
+  ],
+  "bilder/websites-wand.jpg": [
+    {
+      "path": "bilder/websites-wand-480.webp",
+      "width": 480
+    },
+    {
+      "path": "bilder/websites-wand-900.webp",
+      "width": 900
+    },
+    {
+      "path": "bilder/websites-wand-1600.webp",
+      "width": 1600
+    },
+    {
+      "path": "bilder/websites-wand-2400.webp",
+      "width": 2400
+    }
+  ],
+  "bilder/fall-qpunkt-geraete.jpg": [
+    {
+      "path": "bilder/fall-qpunkt-geraete-480.webp",
+      "width": 480
+    },
+    {
+      "path": "bilder/fall-qpunkt-geraete-900.webp",
+      "width": 900
+    },
+    {
+      "path": "bilder/fall-qpunkt-geraete-1600.webp",
+      "width": 1600
+    }
+  ],
+  "bilder/uu-kopf-team.jpg": [
+    {
+      "path": "bilder/uu-kopf-team-480.webp",
+      "width": 480
+    },
+    {
+      "path": "bilder/uu-kopf-team-900.webp",
+      "width": 900
+    },
+    {
+      "path": "bilder/uu-kopf-team-1600.webp",
+      "width": 1600
+    },
+    {
+      "path": "bilder/uu-kopf-team-2400.webp",
+      "width": 2400
+    }
+  ],
+  "bilder/blog-kopf-agentur.jpg": [
+    {
+      "path": "bilder/blog-kopf-agentur-480.webp",
+      "width": 480
+    },
+    {
+      "path": "bilder/blog-kopf-agentur-900.webp",
+      "width": 900
+    },
+    {
+      "path": "bilder/blog-kopf-agentur-1600.webp",
+      "width": 1600
+    },
+    {
+      "path": "bilder/blog-kopf-agentur-2400.webp",
+      "width": 2400
+    }
   ]
 }
