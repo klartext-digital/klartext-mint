@@ -2242,5 +2242,33 @@
       "path": "bilder/fall-amann-schaufenster-1365.webp",
       "width": 1365
     }
+  ],
+  "bilder/fall-fabio-handy-karte.jpg": [
+    {
+      "path": "bilder/fall-fabio-handy-karte-480.webp",
+      "width": 480
+    },
+    {
+      "path": "bilder/fall-fabio-handy-karte-900.webp",
+      "width": 900
+    },
+    {
+      "path": "bilder/fall-fabio-handy-karte-1600.webp",
+      "width": 1600
+    }
+  ],
+  "bilder/fall-qpunkt-handy-karte.jpg": [
+    {
+      "path": "bilder/fall-qpunkt-handy-karte-480.webp",
+      "width": 480
+    },
+    {
+      "path": "bilder/fall-qpunkt-handy-karte-900.webp",
+      "width": 900
+    },
+    {
+      "path": "bilder/fall-qpunkt-handy-karte-1600.webp",
+      "width": 1600
+    }
   ]
 }
