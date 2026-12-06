@@ -2388,5 +2388,23 @@
       "path": "bilder/websites-wand2-2400.webp",
       "width": 2400
     }
+  ],
+  "bilder/pj-kopf-tisch.jpg": [
+    {
+      "path": "bilder/pj-kopf-tisch-480.webp",
+      "width": 480
+    },
+    {
+      "path": "bilder/pj-kopf-tisch-900.webp",
+      "width": 900
+    },
+    {
+      "path": "bilder/pj-kopf-tisch-1600.webp",
+      "width": 1600
+    },
+    {
+      "path": "bilder/pj-kopf-tisch-2400.webp",
+      "width": 2400
+    }
   ]
 }
