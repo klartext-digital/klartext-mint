@@ -2407,17 +2407,17 @@
       "width": 1600
     }
   ],
-  "bilder/fall-amann-branding-karte.jpg": [
+  "bilder/fall-amann-karte-brand.jpg": [
     {
-      "path": "bilder/fall-amann-branding-karte-480.webp",
+      "path": "bilder/fall-amann-karte-brand-480.webp",
       "width": 480
     },
     {
-      "path": "bilder/fall-amann-branding-karte-900.webp",
+      "path": "bilder/fall-amann-karte-brand-900.webp",
       "width": 900
     },
     {
-      "path": "bilder/fall-amann-branding-karte-1600.webp",
+      "path": "bilder/fall-amann-karte-brand-1600.webp",
       "width": 1600
     }
   ]
