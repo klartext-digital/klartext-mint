@@ -2271,34 +2271,6 @@
       "width": 1600
     }
   ],
-  "bilder/fall-fabio-wand-karte.jpg": [
-    {
-      "path": "bilder/fall-fabio-wand-karte-480.webp",
-      "width": 480
-    },
-    {
-      "path": "bilder/fall-fabio-wand-karte-900.webp",
-      "width": 900
-    },
-    {
-      "path": "bilder/fall-fabio-wand-karte-1600.webp",
-      "width": 1600
-    }
-  ],
-  "bilder/fall-qpunkt-wand-karte.jpg": [
-    {
-      "path": "bilder/fall-qpunkt-wand-karte-480.webp",
-      "width": 480
-    },
-    {
-      "path": "bilder/fall-qpunkt-wand-karte-900.webp",
-      "width": 900
-    },
-    {
-      "path": "bilder/fall-qpunkt-wand-karte-1600.webp",
-      "width": 1600
-    }
-  ],
   "bilder/uu-kopf-team.jpg": [
     {
       "path": "bilder/uu-kopf-team-480.webp",
@@ -2405,6 +2377,34 @@
     {
       "path": "bilder/pj-kopf-tisch-2400.webp",
       "width": 2400
+    }
+  ],
+  "bilder/fall-fabio-geraete-karte.jpg": [
+    {
+      "path": "bilder/fall-fabio-geraete-karte-480.webp",
+      "width": 480
+    },
+    {
+      "path": "bilder/fall-fabio-geraete-karte-900.webp",
+      "width": 900
+    },
+    {
+      "path": "bilder/fall-fabio-geraete-karte-1600.webp",
+      "width": 1600
+    }
+  ],
+  "bilder/fall-qpunkt-geraete-karte.jpg": [
+    {
+      "path": "bilder/fall-qpunkt-geraete-karte-480.webp",
+      "width": 480
+    },
+    {
+      "path": "bilder/fall-qpunkt-geraete-karte-900.webp",
+      "width": 900
+    },
+    {
+      "path": "bilder/fall-qpunkt-geraete-karte-1600.webp",
+      "width": 1600
     }
   ]
 }
