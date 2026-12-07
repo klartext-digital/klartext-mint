@@ -2406,5 +2406,19 @@
       "path": "bilder/fall-qpunkt-geraete-karte-1600.webp",
       "width": 1600
     }
+  ],
+  "bilder/fall-amann-branding-karte.jpg": [
+    {
+      "path": "bilder/fall-amann-branding-karte-480.webp",
+      "width": 480
+    },
+    {
+      "path": "bilder/fall-amann-branding-karte-900.webp",
+      "width": 900
+    },
+    {
+      "path": "bilder/fall-amann-branding-karte-1600.webp",
+      "width": 1600
+    }
   ]
 }
